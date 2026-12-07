@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somnia announcement · 02 Launch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..600&family=Source+Code+Pro:wght@400;500&display=swap">
+<style>
+/* Somnia announcement templates: the shared frame. 16:9, 1920 x 1080. Tokens are the brand book's (v3.4). */
+:root{--ink:#0C0A08;--fg2:#5C5955;--fg3:#8A8680;--fg4:#B4B0AA;--rail:#D8D4CE;--node:#CDC8C1;--lo:#E8673F;--dawn:#FF9670;--hi:#FFC2A6;--ember:#BC4A1C;--tint:#FFF0E8;--green:#1FA463;--night:#07070A;
+  --sans:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace}
+html,body{margin:0;height:100%;background:#131211;overflow:hidden}
+#wrap{position:fixed;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;overflow:hidden;transform-origin:center center;font-family:var(--sans);color:var(--ink);background:#F1EEE9;
+  font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.abs{position:absolute}.fill{position:absolute;inset:0}
+.paper{background:radial-gradient(120% 62% at 50% -6%,#FCFBF9 0%,rgba(252,251,249,0) 72%),linear-gradient(180deg,#F4F1ED 0%,#EEEAE4 100%)}
+.grid{background-image:linear-gradient(rgb(12 10 8 / .05) 1px,transparent 1px),linear-gradient(90deg,rgb(12 10 8 / .05) 1px,transparent 1px);background-size:60px 60px;background-position:0 0}
+svg.w{position:absolute;left:0;top:0;overflow:visible}
+svg.w text{font-family:var(--sans);fill:var(--ink)}
+svg.w .m{font-family:var(--mono);font-weight:500;letter-spacing:.08em}
+svg.w .mv{font-family:var(--mono);font-weight:400;font-variant-numeric:tabular-nums}
+/* Headlines: Inter 400, tight. Each line rises out of its own mask. */
+.hd{position:absolute;font-weight:400;letter-spacing:-.035em;line-height:1.1;white-space:nowrap}
+.lw{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.lw>span{display:inline-block;white-space:nowrap;will-change:transform}
+.g{color:var(--fg3)}
+.grain{pointer-events:none;mix-blend-mode:multiply;background-size:240px 240px}
+#wm{position:absolute;left:104px;top:84px;height:52px;color:var(--ink)}#wm svg{height:100%;display:block}
+.tick{position:absolute;width:22px;height:22px;border:0 solid rgb(12 10 8 / .38)}
+.tick.tl{left:56px;top:56px;border-left-width:2px;border-top-width:2px}.tick.tr{right:56px;top:56px;border-right-width:2px;border-top-width:2px}
+.tick.bl{left:56px;bottom:56px;border-left-width:2px;border-bottom-width:2px}.tick.br{right:56px;bottom:56px;border-right-width:2px;border-bottom-width:2px}
+/* The chain's two labels: its name on the left, the live block on the right. */
+.chainl{position:absolute;top:914px;font-size:30px;line-height:36px;letter-spacing:-.015em;white-space:nowrap}
+.chainl.l{left:104px}.chainl.r{right:104px;font-variant-numeric:tabular-nums}
+.chainl.r i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--green);margin-right:14px;vertical-align:2px}
+/* A chip: white face, a glyph well, one label. Small words on a field sit on one of these. */
+.chip{position:absolute;display:flex;align-items:center;gap:14px;height:60px;padding:0 24px 0 12px;box-sizing:border-box;border-radius:17px;background:#fff;color:var(--ink);
+  font-size:28px;font-weight:500;letter-spacing:-.015em;white-space:nowrap;font-variant-numeric:tabular-nums;
+  box-shadow:0 1px 0 rgb(90 30 10 / .10),0 0 0 1px rgb(120 44 12 / .08),0 18px 34px -20px rgb(120 44 12 / .6)}
+.chip i{flex:none;width:36px;height:36px;border-radius:11px;background:var(--tint);position:relative}
+.chip i:after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--lo)}
+.chip i.gr{background:#E7F5ED}.chip i.gr:after{background:var(--green)}
+
+/* Player and the copy panel (hidden when capturing or embedded) */
+#bar{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:16px;padding:0 20px;box-sizing:border-box;background:#1b1a18;color:#d9d5cf;font:500 13px/1 var(--mono);letter-spacing:.04em;z-index:5}
+#bar button{height:36px;min-width:36px;border-radius:18px;border:0;background:#2c2a27;color:#fff;cursor:pointer;font:inherit;padding:0 12px}
+#bar button.on{background:#FF9670;color:#0C0A08}
+#bar input{flex:1;accent-color:#FF9670}
+#bar #tm{min-width:104px;text-align:right;font-variant-numeric:tabular-nums}
+#bar .nm{color:#8A8680;white-space:nowrap}
+#panel{position:fixed;right:0;top:0;bottom:64px;width:380px;box-sizing:border-box;padding:22px 20px;background:#1b1a18;border-left:1px solid #2c2a27;color:#d9d5cf;font:400 14px/1.45 var(--sans);overflow:auto;display:none;z-index:4}
+#panel.open{display:block}
+#panel h2{margin:0 0 4px;font:500 16px/1.3 var(--sans);color:#fff}
+#panel p{margin:0 0 16px;color:#8A8680}
+#panel label{display:block;margin:0 0 14px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8A8680}
+#panel input,#panel textarea{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:9px 10px;border-radius:8px;border:1px solid #3a3733;background:#131211;color:#fff;font:400 14px/1.4 var(--sans);letter-spacing:0;text-transform:none;resize:vertical}
+#panel .row{display:flex;gap:8px;margin-top:6px}
+#panel button{flex:1;height:38px;border-radius:9px;border:0;background:#2c2a27;color:#fff;cursor:pointer;font:500 14px/1 var(--sans)}
+#panel button.go{background:#FF9670;color:#0C0A08}
+#panel small{display:block;margin-top:14px;color:#77736D;line-height:1.5}
+body.cap #bar,body.cap #panel{display:none}body.cap #wrap{inset:0;display:block}
+body.embed{background:transparent}body.embed #bar,body.embed #panel{display:none}body.embed #wrap{inset:0}
+@media (max-width:760px){#bar .nm{display:none}}
+</style>
+<style>
+/* 02 Launch, in the Blueprint style. Act 1 on the drafting board: the four contracts stand on the chain and the new
+   product is only a dashed outline. Act 2: it becomes real, four cables plug it in (one port each), Waiting turns Live. */
+#kick{position:absolute;left:104px;top:262px;font:500 28px/34px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ember);white-space:nowrap}
+#hd{left:104px;top:322px;font-size:100px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="fill paper"></div>
+  <div class="fill grid"></div>
+  <svg class="w" id="w" width="1920" height="1080" viewBox="0 0 1920 1080"><defs>
+    <filter id="sh" x="-20%" y="-30%" width="140%" height="190%"><feDropShadow dx="0" dy="26" stdDeviation="24" flood-color="#3c2d1e" flood-opacity=".16"/><feDropShadow dx="0" dy="1" stdDeviation="1.4" flood-color="#0C0A08" flood-opacity=".07"/></filter>
+    <clipPath id="dc"><rect id="dcr" x="1000" y="450" width="900" height="0"/></clipPath>
+  </defs></svg>
+  <div id="kick"></div>
+  <div class="hd" id="hd"></div>
+  <div class="chainl l" id="cl">Somnia Chain</div>
+  <div class="chainl r" id="cr"><i></i>Block <span id="blk"></span></div>
+  <div class="fill grain" id="grain"></div>
+  <div id="wm"></div>
+  <div class="tick tl"></div><div class="tick tr"></div><div class="tick bl"></div><div class="tick br"></div>
+</div></div>
+<script>window.LOGO={p1:"M0 113.574H11.3574C14.5753 113.574 17.4146 112.911 19.8754 111.586C22.3362 110.072 24.3237 108.179 25.838 105.908C27.5416 103.447 28.772 100.797 29.5292 97.9574C30.4756 94.9287 30.9488 91.9001 30.9488 88.8715V43.158C30.9488 36.1543 31.6114 30.0024 32.9364 24.7023C34.4507 19.4022 36.9115 14.9539 40.3187 11.3574C43.7259 7.57159 48.2688 4.73225 53.9475 2.83936C59.8155 0.946453 67.1031 0 75.8105 0H98.8091V18.4557H74.6747C66.7246 18.4557 61.0459 20.254 57.6387 23.8505C54.4207 27.447 52.8118 33.9775 52.8118 43.442V82.6249C52.8118 95.3073 50.9189 104.677 47.1331 110.734C43.3473 116.602 38.9936 120.577 34.0721 122.66C38.9936 124.931 43.3473 129.19 47.1331 135.437C50.9189 141.683 52.8118 150.769 52.8118 162.694V201.877C52.8118 211.342 54.5154 217.872 57.9226 221.469C61.3298 225.065 67.0085 226.864 74.9587 226.864H98.8091V245.319H75.8105C67.1031 245.319 59.8155 244.373 53.9475 242.48C48.2688 240.587 43.7259 237.748 40.3187 233.962C36.9115 230.365 34.4507 225.917 32.9364 220.617C31.6114 215.317 30.9488 209.165 30.9488 202.161V156.448C30.9488 153.608 30.4756 150.769 29.5292 147.93C28.772 144.901 27.5416 142.251 25.838 139.98C24.3237 137.519 22.3362 135.531 19.8754 134.017C17.6039 132.503 14.8592 131.746 11.6413 131.746H0V113.574Z",p2:"M323.481 131.746H312.124C308.906 131.746 306.067 132.503 303.606 134.017C301.334 135.342 299.347 137.235 297.643 139.696C296.129 141.967 294.899 144.617 293.952 147.646C293.195 150.485 292.816 153.419 292.816 156.448V202.161C292.816 209.165 292.059 215.317 290.545 220.617C289.22 225.917 286.759 230.365 283.163 233.962C279.755 237.748 275.118 240.587 269.25 242.48C263.571 244.373 256.378 245.319 247.671 245.319H224.672V226.864H248.807C256.757 226.864 262.341 225.065 265.559 221.469C268.966 217.872 270.67 211.342 270.67 201.877V162.694C270.67 150.012 272.562 140.737 276.348 134.869C280.134 128.812 284.488 124.742 289.409 122.66C284.488 120.388 280.134 116.129 276.348 109.883C272.562 103.636 270.67 94.5501 270.67 82.6249V43.442C270.67 33.9775 268.966 27.447 265.559 23.8505C262.152 20.254 256.473 18.4557 248.523 18.4557H224.672V0H247.671C256.378 0 263.571 0.946453 269.25 2.83936C275.118 4.73225 279.755 7.57159 283.163 11.3574C286.759 14.9539 289.22 19.4022 290.545 24.7023C292.059 30.0024 292.816 36.1543 292.816 43.158V88.8715C292.816 91.7108 293.195 94.6448 293.952 97.6734C294.709 100.513 295.845 103.163 297.359 105.624C299.063 107.895 301.051 109.788 303.322 111.302C305.783 112.817 308.622 113.574 311.84 113.574H323.481V131.746Z",p3:"M163.495 185.819C152.346 185.819 141.904 184.013 132.168 180.401C122.432 176.79 114.11 172.628 107.2 167.917L116.151 155.198C122.746 159.909 130.048 163.678 138.057 166.504C146.065 169.331 155.33 170.744 165.851 170.744C175.586 170.744 182.81 168.938 187.521 165.326C192.389 161.715 194.822 157.553 194.822 152.843C194.822 150.644 194.351 148.603 193.409 146.718C192.624 144.834 190.975 143.028 188.463 141.301C186.107 139.574 182.574 137.925 177.863 136.355C173.152 134.784 166.871 133.214 159.02 131.644C144.102 128.503 132.875 124.263 125.337 118.924C117.957 113.585 114.267 106.676 114.267 98.1966C114.267 88.9318 118.271 81.2374 126.279 75.1133C134.288 68.8321 146.143 65.6916 161.846 65.6916C170.64 65.6916 179.12 67.1833 187.285 70.1669C195.451 72.9934 202.36 76.3695 208.013 80.2953L198.591 92.7791C193.409 89.0104 187.521 86.1053 180.925 84.064C174.33 81.8655 167.421 80.7663 160.198 80.7663C153.602 80.7663 148.342 81.5515 144.416 83.1218C140.647 84.535 137.899 86.4979 136.172 89.0104C134.602 91.5228 133.817 94.2708 133.817 97.2544C133.817 102.122 136.408 105.969 141.59 108.796C146.929 111.466 155.408 113.978 167.028 116.333C179.748 119.003 189.483 121.986 196.236 125.284C203.145 128.582 207.856 132.35 210.368 136.59C213.038 140.83 214.373 145.855 214.373 151.665C214.373 157.946 212.41 163.678 208.484 168.86C204.558 173.885 198.827 177.967 191.289 181.108C183.752 184.248 174.487 185.819 163.495 185.819Z",p4:"M462.59 187.35C452.981 187.35 443.981 185.794 435.591 182.681C427.2 179.568 420.027 175.982 414.073 171.922L421.787 160.96C427.471 165.02 433.764 168.268 440.666 170.704C447.568 173.14 455.552 174.358 464.62 174.358C473.01 174.358 479.236 172.802 483.296 169.689C487.491 166.576 489.589 162.99 489.589 158.93C489.589 157.035 489.183 155.276 488.371 153.652C487.694 152.028 486.273 150.472 484.108 148.983C482.078 147.494 479.033 146.073 474.973 144.72C470.913 143.367 465.499 142.013 458.733 140.66C445.876 137.953 436.2 134.299 429.704 129.698C423.343 125.097 420.163 119.142 420.163 111.834C420.163 103.849 423.614 97.2181 430.516 91.9401C437.418 86.5267 447.635 83.8201 461.169 83.8201C468.747 83.8201 476.055 85.1057 483.093 87.6771C490.13 90.1131 496.085 93.0227 500.957 96.4061L492.837 107.165C488.371 103.917 483.296 101.413 477.612 99.6541C471.928 97.7594 465.973 96.8121 459.748 96.8121C454.064 96.8121 449.53 97.4887 446.147 98.8421C442.899 100.06 440.53 101.752 439.042 103.917C437.688 106.082 437.012 108.451 437.012 111.022C437.012 115.217 439.245 118.533 443.711 120.969C448.312 123.27 455.62 125.435 465.635 127.465C476.597 129.766 484.987 132.337 490.807 135.179C496.761 138.021 500.821 141.269 502.987 144.923C505.287 148.577 506.438 152.908 506.438 157.915C506.438 163.328 504.746 168.268 501.363 172.734C497.979 177.065 493.04 180.583 486.544 183.29C480.048 185.997 472.063 187.35 462.59 187.35ZM568.07 187.35C559.409 187.35 551.357 185.32 543.913 181.26C536.605 177.2 530.651 171.313 526.049 163.599C521.583 155.885 519.35 146.615 519.35 135.788C519.35 124.691 521.583 115.285 526.049 107.571C530.651 99.8571 536.605 93.9701 543.913 89.9101C551.357 85.8501 559.409 83.8201 568.07 83.8201C576.732 83.8201 584.716 85.8501 592.024 89.9101C599.468 93.9701 605.422 99.8571 609.888 107.571C614.49 115.285 616.79 124.691 616.79 135.788C616.79 146.615 614.49 155.885 609.888 163.599C605.422 171.313 599.468 177.2 592.024 181.26C584.716 185.32 576.732 187.35 568.07 187.35ZM568.07 173.546C574.431 173.546 579.98 171.99 584.716 168.877C589.453 165.629 593.107 161.163 595.678 155.479C598.25 149.795 599.535 143.231 599.535 135.788C599.535 128.209 598.25 121.578 595.678 115.894C593.107 110.075 589.453 105.609 584.716 102.496C579.98 99.2481 574.431 97.6241 568.07 97.6241C561.71 97.6241 556.161 99.2481 551.424 102.496C546.823 105.609 543.169 110.075 540.462 115.894C537.891 121.578 536.605 128.209 536.605 135.788C536.605 143.231 537.891 149.795 540.462 155.479C543.169 161.163 546.823 165.629 551.424 168.877C556.161 171.99 561.71 173.546 568.07 173.546ZM626.455 184.914V86.2561H639.853L641.274 99.2481H641.68C644.252 94.6467 647.229 90.9251 650.612 88.0831C653.996 85.2411 658.529 83.8201 664.213 83.8201C669.085 83.8201 673.078 85.2411 676.19 88.0831C679.303 90.9251 681.536 95.1881 682.889 100.872C685.731 95.5941 688.844 91.4664 692.227 88.4891C695.746 85.3764 700.347 83.8201 706.031 83.8201C712.933 83.8201 718.279 86.4591 722.068 91.7371C725.993 96.8797 727.955 104.391 727.955 114.27V184.914H711.309V115.488C711.309 103.985 707.791 98.2331 700.753 98.2331C697.37 98.2331 694.528 99.5187 692.227 102.09C690.062 104.526 687.626 108.315 684.919 113.458V184.914H669.491V115.488C669.491 109.804 668.679 105.541 667.055 102.699C665.567 99.7217 662.995 98.2331 659.341 98.2331C655.958 98.2331 652.981 99.5187 650.409 102.09C647.973 104.526 645.537 108.315 643.101 113.458V184.914H626.455ZM741.071 184.914V86.2561H754.875L756.296 103.105H757.108C762.251 97.5564 767.799 92.9551 773.754 89.3011C779.709 85.6471 786.543 83.8201 794.257 83.8201C805.896 83.8201 814.489 87.2034 820.038 93.9701C825.587 100.737 828.361 110.616 828.361 123.608V184.914H811.715V125.841C811.715 116.503 809.956 109.601 806.437 105.135C802.918 100.534 797.099 98.2331 788.979 98.2331C783.16 98.2331 777.949 99.7217 773.348 102.699C768.747 105.676 763.536 110.142 757.717 116.097V184.914H741.071ZM893.851 184.914V99.8571H847.973V86.2561H910.497V184.914H893.851ZM900.347 65.5501C896.557 65.5501 893.377 64.3997 890.806 62.0991C888.234 59.6631 886.949 56.4827 886.949 52.5581C886.949 48.6334 888.234 45.5207 890.806 43.2201C893.377 40.7841 896.557 39.5661 900.347 39.5661C904.136 39.5661 907.316 40.7841 909.888 43.2201C912.459 45.5207 913.745 48.6334 913.745 52.5581C913.745 56.4827 912.459 59.6631 909.888 62.0991C907.316 64.3997 904.136 65.5501 900.347 65.5501ZM987.151 187.35C981.061 187.35 975.445 186.267 970.302 184.102C965.16 181.801 961.1 178.553 958.122 174.358C955.145 170.163 953.656 165.155 953.656 159.336C953.656 148.239 959.205 139.848 970.302 134.164C981.4 128.345 999.67 124.42 1025.11 122.39C1024.98 117.924 1024.03 113.796 1022.27 110.007C1020.65 106.218 1017.94 103.24 1014.15 101.075C1010.36 98.7744 1005.29 97.6241 998.925 97.6241C994.73 97.6241 990.535 98.2331 986.339 99.4511C982.279 100.534 978.355 102.022 974.565 103.917C970.911 105.676 967.528 107.503 964.415 109.398L957.919 98.0301C961.167 95.8647 965.092 93.6994 969.693 91.5341C974.43 89.2334 979.505 87.4064 984.918 86.0531C990.332 84.5644 995.948 83.8201 1001.77 83.8201C1010.83 83.8201 1018.28 85.5117 1024.1 88.8951C1030.05 92.2784 1034.45 97.0151 1037.29 103.105C1040.27 109.06 1041.76 116.165 1041.76 124.42V184.914H1028.16L1026.74 171.516H1026.13C1020.71 175.847 1014.62 179.568 1007.86 182.681C1001.09 185.794 994.189 187.35 987.151 187.35ZM991.617 173.952C997.301 173.952 1002.92 172.666 1008.47 170.095C1014.01 167.524 1019.56 163.937 1025.11 159.336V133.352C1011.04 134.57 999.94 136.262 991.82 138.427C983.836 140.592 978.152 143.367 974.768 146.75C971.52 149.998 969.896 153.787 969.896 158.118C969.896 161.772 970.911 164.817 972.941 167.253C974.971 169.554 977.61 171.245 980.858 172.328C984.242 173.411 987.828 173.952 991.617 173.952Z"};</script>
+<script>
+/* Somnia announcement templates: what the three scenes share.
+   A scene is a pure function of time, render(t), built from a small COPY object. The copy can be changed in the
+   panel (it reloads the page with ?c=<json>), so the same file renders any announcement.
+     ?cap    no player; window.renderAt(ms), window.SCENE.duration and window.READY for frame-by-frame capture
+     ?embed  no player; plays in a loop (for an iframe)                                                        */
+window.SOM = (function () {
+"use strict";
+var NS = "http://www.w3.org/2000/svg", L = window.LOGO, W = 1920, HT = 1080, B0 = 494618240;
+var C = { ink: "#0C0A08", fg2: "#5C5955", fg3: "#8A8680", fg4: "#B4B0AA", rail: "#D8D4CE", node: "#CDC8C1", lo: "#E8673F", dawn: "#FF9670", hi: "#FFC2A6", ember: "#BC4A1C", tint: "#FFF0E8",
+  green: "#1FA463", greenDeep: "#13804A", greenWash: "#E7F5ED", panel: "#F4F2F0", night: "#07070A", nfg: "#F5F3EF", nfg2: "#AAA6A0", nfg3: "#77736D" };
+var $ = function (s) { return document.querySelector(s); };
+function cl(x, a, b) { a = a === undefined ? 0 : a; b = b === undefined ? 1 : b; return Math.min(b, Math.max(a, x)); }
+function span(t, a, b) { return cl((t - a) / (b - a)); }
+function lerp(a, b, p) { return a + (b - a) * p; }
+/* The brand curve, cubic-bezier(.16, 1, .3, 1), solved rather than approximated. */
+function bez(x1, y1, x2, y2) {
+  var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  return function (p) {
+    if (p <= 0) return 0; if (p >= 1) return 1;
+    var t = p;
+    for (var i = 0; i < 10; i++) { var x = ((ax * t + bx) * t + cx) * t - p, d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(x) < 1e-5 || Math.abs(d) < 1e-6) break; t -= x / d; }
+    return ((ay * t + by) * t + cy) * t;
+  };
+}
+var eo = bez(.16, 1, .3, 1);
+function eio(p) { return p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
+function ei(p) { return p * p * p; }
+function mix(c1, c2, p) {
+  function h(c) { return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+  var a = h(c1), b = h(c2); return "rgb(" + Math.round(lerp(a[0], b[0], p)) + "," + Math.round(lerp(a[1], b[1], p)) + "," + Math.round(lerp(a[2], b[2], p)) + ")";
+}
+function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+function block(t) { return B0 + Math.floor(t * 10 + 1e-6); }
+function E(tag, at, par, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt !== undefined) e.textContent = txt; par.appendChild(e); return e; }
+function A(e, at) { for (var k in at) e.setAttribute(k, at[k]); }
+function H(tag, cls, html, par) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; par.appendChild(e); return e; }
+function grainURI(freq, alpha, rgb) {
+  rgb = rgb || [.35, .28, .22];
+  return "url(\"data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="' + freq + '" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 ' + rgb[0] + '  0 0 0 0 ' + rgb[1] + '  0 0 0 0 ' + rgb[2] + '  0 0 0 ' + alpha + ' 0"/></filter><rect width="240" height="240" filter="url(#n)"/></svg>') + "\")";
+}
+function logo(kind) { return '<svg viewBox="' + (kind === "mk" ? "0 0 324 246" : "0 0 1060 246") + '" fill="currentColor"><path d="' + L.p1 + '"/><path d="' + L.p3 + '"/><path d="' + L.p2 + '"/>' + (kind === "mk" ? "" : '<path d="' + L.p4 + '"/>') + "</svg>"; }
+
+/* ---------------------------------------------------------------- Copy */
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+/* *word* marks the one word that takes the Dawn gradient. */
+function rich(s) { return esc(s).replace(/\*([^*]+)\*/g, '<span class="dw">$1</span>'); }
+function readCopy(def) {
+  var out = JSON.parse(JSON.stringify(def)), m = /[?&]c=([^&]+)/.exec(location.search);
+  if (m) { try { var o = JSON.parse(decodeURIComponent(m[1])); for (var k in o) if (k in out) out[k] = o[k]; } catch (e) { console.warn("copy: bad ?c= value"); } }
+  return out;
+}
+/* A headline: groups of lines, each group with a class ("" for ink, "g" for the grey finishing sentence). */
+function head(el, groups) {
+  var spans = [];
+  groups.forEach(function (g) { (g[0] || []).forEach(function (line) { if (!line) return; spans.push(H("span", g[1], rich(line), H("span", "lw", null, el))); }); });
+  return spans;
+}
+/* Lines rise out of their masks 100 ms apart from a; if b is given they leave upward from b. */
+function rise(spans, t, a, b) {
+  spans.forEach(function (s, i) {
+    var p = eo(span(t, a + i * .1, a + .8 + i * .1)), o = b == null ? 0 : ei(span(t, b + i * .05, b + .3 + i * .05));
+    s.style.transform = "translateY(" + ((1 - p) * 114 - o * 114).toFixed(2) + "%)";
+  });
+}
+/* Shrink a headline until its widest line fits maxW (and the block fits maxH), so long copy never leaves the frame. */
+function fit(el, maxW, maxH) {
+  var w = 0; [].forEach.call(el.querySelectorAll(".lw>span"), function (s) { w = Math.max(w, s.offsetWidth); });
+  if (w > maxW) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * maxW / w).toFixed(2) + "px";
+  if (maxH && el.offsetHeight > maxH) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * maxH / el.offsetHeight).toFixed(2) + "px";
+  return el;
+}
+
+/* ---------------------------------------------------------------- The chain
+   A rail across the frame with one tick per 100 ms block; every tenth tick is a second. The ticks travel at the
+   chain's pace and never stop. o: y, ink, id, line (false for no rail), major, minor */
+function chain(svg, o) {
+  var PITCH = 8, y = o.y, defs = svg.querySelector("defs") || E("defs", {}, svg), line = null;
+  if (o.line !== false) {
+    var g = E("linearGradient", { id: o.id, gradientUnits: "userSpaceOnUse", x1: 0, x2: W, y1: 0, y2: 0 }, defs);
+    [[0, 0], [.09, 1], [.91, 1], [1, 0]].forEach(function (s) { E("stop", { offset: s[0], "stop-color": o.ink, "stop-opacity": s[1] }, g); });
+    line = E("line", { stroke: "url(#" + o.id + ")", "stroke-width": o.w || 2 }, svg);
+  }
+  var tg = E("g", { stroke: o.ink }, svg), T = []; for (var i = 0; i < 250; i++) T.push(E("line", {}, tg));
+  var MJ = o.major === undefined ? .8 : o.major, MN = o.minor === undefined ? .36 : o.minor;
+  return function (grow, real, show) {
+    if (line) A(line, { x1: (960 - 960 * grow).toFixed(1), x2: (960 + 960 * grow).toFixed(1), y1: y, y2: y, opacity: grow > 0 ? 1 : 0 });
+    var shift = PITCH * 10 * real, n0 = Math.ceil(shift / PITCH), used = 0;
+    for (var n = n0; used < T.length; n++) {
+      var x = n * PITCH - shift; if (x > W) break;
+      var major = n % 10 === 0, edge = cl(Math.min(x - 100, W - 100 - x) / 170), reach = cl((960 * grow - Math.abs(x - 960)) / 40 + 1);
+      var op = (major ? MJ : MN) * edge * show * reach, h = major ? 12 : 6, ln = T[used++];
+      A(ln, { x1: x.toFixed(2), x2: x.toFixed(2), y1: y - h, y2: y + h, "stroke-width": major ? 1.75 : 1.25, opacity: op.toFixed(3) });
+    }
+    for (; used < T.length; used++) T[used].setAttribute("opacity", 0);
+  };
+}
+
+/* ---------------------------------------------------------------- The Dawn field
+   Six soft lights on Dawn, drifting. Grain and a scrim go on top in the scene. Returns drift(t). */
+function field(el) {
+  var Ls = [["#DB5F2E", 40, 12, 14, .7], ["#F07A4E", 47, 72, 91, .6], ["#FFD3BE", 31, 85, 13, .95], ["#E8673F", 36, 8, 96, .6], ["#FFE9DD", 32, 83, 104, .85], ["#FFC2A6", 27, 95, 56, .8]].map(function (l) {
+    var e = document.createElement("i"), s = l[1] * W / 100 * 2;
+    e.style.cssText = "position:absolute;border-radius:50%;will-change:transform;width:" + s + "px;height:" + s + "px;left:" + (l[2] * W / 100 - s / 2) + "px;top:" + (l[3] * HT / 100 - s / 2) + "px;opacity:" + l[4] + ";background:radial-gradient(closest-side," + l[0] + " 22%,transparent)";
+    el.insertBefore(e, el.firstChild); return e;
+  });
+  return function (t) { Ls.forEach(function (e, i) { var a = t * .5 + i * 1.7; e.style.transform = "translate(" + (Math.sin(a) * 70).toFixed(1) + "px," + (Math.cos(a * .8 + i) * 52).toFixed(1) + "px)"; }); };
+}
+
+/* ---------------------------------------------------------------- Start: fonts, copy, the player
+   o.def is the default copy, o.build(copy) returns { dur, render(t) }, o.name names the template, o.help labels the fields. */
+function start(o) {
+  var CAP = /[?&]cap\b/.test(location.search), EMBED = /[?&]embed\b/.test(location.search);
+  var fonts = document.fonts ? Promise.all([document.fonts.load('400 100px "Inter"'), document.fonts.load('500 30px "Inter"'), document.fonts.load('400 24px "Source Code Pro"'), document.fonts.load('500 24px "Source Code Pro"')]).then(function () { return document.fonts.ready; }) : Promise.resolve();
+  fonts.catch(function () {}).then(function () {
+    var copy = readCopy(o.def), scene = o.build(copy), DUR = scene.dur, stage = $("#stage");
+    function render(t) { scene.render(cl(t, 0, DUR)); }
+    window.SCENE = { duration: DUR * 1000 }; window.renderAt = function (ms) { render(ms / 1000); }; window.seek = function (s) { render(s); return true; };
+    render(0);
+    if (CAP) { document.body.className = "cap"; window.READY = window.__ready = true; return; }
+    var playing = true, t = 0, last = performance.now(), bar, sl, pp, tm, panel;
+    function fitStage() { var pw = panel && panel.className === "open" ? 380 : 0, s = Math.min((innerWidth - pw) / W, (innerHeight - (EMBED ? 0 : 64)) / HT); stage.style.transform = "scale(" + s + ")"; $("#wrap").style.right = pw + "px"; }
+    function show() { render(t); if (!sl) return; sl.value = t; tm.textContent = t.toFixed(1) + " / " + DUR.toFixed(1) + " s"; pp.textContent = playing ? "❚❚" : "▶"; }
+    if (EMBED) document.body.className = "embed";
+    else {
+      bar = H("div", null, '<button id="pp" aria-label="Play or pause">❚❚</button><input id="sl" type="range" min="0" max="' + DUR + '" step="0.01" value="0" aria-label="Time"><span id="tm"></span><span class="nm">' + esc(o.name) + '</span><button id="ed">Edit copy</button>', document.body); bar.id = "bar";
+      sl = $("#sl"); pp = $("#pp"); tm = $("#tm");
+      /* the copy panel: one field per key; a list is one line per row */
+      panel = H("div", null, "<h2>" + esc(o.name) + "</h2><p>Change the words, then Apply. *Stars* around a word give it the Dawn gradient where the template uses one.</p>", document.body); panel.id = "panel";
+      var fields = {};
+      Object.keys(o.def).forEach(function (k) {
+        var lab = H("label", null, esc((o.help && o.help[k]) || k), panel), arr = Array.isArray(o.def[k]), f = document.createElement(arr ? "textarea" : "input");
+        if (arr) { f.rows = Math.max(2, copy[k].length); f.value = copy[k].join("\n"); } else f.value = copy[k];
+        lab.appendChild(f); fields[k] = f;
+      });
+      function current() { var c = {}; Object.keys(fields).forEach(function (k) { c[k] = Array.isArray(o.def[k]) ? fields[k].value.split("\n").map(function (s) { return s.trim(); }).filter(Boolean) : fields[k].value.trim(); }); return c; }
+      var row = H("div", "row", '<button class="go" id="ap">Apply</button><button id="rs">Reset</button><button id="cj">Copy JSON</button>', panel);
+      H("small", null, "Apply reloads this page with the copy in its address, so the link carries your version. To export an MP4 and a poster, save the JSON as a file and run <b>node render.cjs &lt;scene&gt; video copy.json</b> from the _source folder.", panel);
+      $("#ap").onclick = function () { location.search = "?c=" + encodeURIComponent(JSON.stringify(current())); };
+      $("#rs").onclick = function () { location.search = ""; };
+      $("#cj").onclick = function () { var s = JSON.stringify(current(), null, 2); if (navigator.clipboard) navigator.clipboard.writeText(s); this.textContent = "Copied"; };
+      $("#ed").onclick = function () { panel.className = panel.className === "open" ? "" : "open"; this.className = panel.className ? "on" : ""; fitStage(); };
+      pp.onclick = function () { playing = !playing; if (playing && t >= DUR) t = 0; show(); };
+      sl.oninput = function () { playing = false; t = +sl.value; show(); };
+      addEventListener("keydown", function (e) {
+        if (/INPUT|TEXTAREA/.test(e.target.tagName) && e.target.type !== "range") return;
+        if (e.key === " ") { e.preventDefault(); pp.onclick(); }
+        if (e.key === "ArrowRight") { playing = false; t = Math.min(DUR, t + .1); show(); }
+        if (e.key === "ArrowLeft") { playing = false; t = Math.max(0, t - .1); show(); }
+      });
+    }
+    addEventListener("resize", fitStage); fitStage();
+    (function loop(now) { var dt = (now - last) / 1000; last = now; if (playing) { t += Math.min(dt, .1); if (t > DUR + 1.2) t = 0; show(); } requestAnimationFrame(loop); })(last);
+    window.READY = window.__ready = true;
+  });
+}
+
+return { W: W, H: HT, C: C, $: $, cl: cl, span: span, lerp: lerp, eo: eo, eio: eio, ei: ei, mix: mix, fmt: fmt, block: block, E: E, A: A, el: H, grainURI: grainURI, logo: logo, esc: esc, rich: rich, head: head, rise: rise, fit: fit, chain: chain, field: field, start: start };
+})();
+</script>
+<script>
+(function () {
+"use strict";
+var S = window.SOM, C = S.C, E = S.E, A = S.A, eo = S.eo, eio = S.eio, span = S.span, lerp = S.lerp, mix = S.mix, $ = S.$;
+S.start({
+  name: "02 Launch · Drafting",
+  def: {
+    kicker: "Now live",
+    headline: ["Perpetuals are live", "on testnet."],
+    tail: ["Every fill settles", "onchain."],
+    cardTitle: "Perpetuals",
+    cardSub: "Somnia Markets",
+    pillBefore: "Waiting",
+    pillAfter: "Live",
+    tiles: ["Order book", "Matching", "Settlement", "Price feeds"]
+  },
+  help: { kicker: "Label above the headline", headline: "The news, in ink (one line per row)", tail: "Finishing sentence, in grey", cardTitle: "Card · what is launching", cardSub: "Card · small label", pillBefore: "Status before", pillAfter: "Status after (turns green)", tiles: "The four contracts on the chain" },
+  build: function (copy) {
+    var RY = 880, TW = 178, TY = 600, TH = 150, TX = [1056, 1250, 1444, 1638], CX0 = 1056, CY0 = 230, CW = 760, CH = 220, CB = CY0 + CH, PX = [1241, 1371, 1501, 1631], LIVE = 4.3, DUR = 9;
+    var GLY = ["M4 7h28M4 15h19M4 23h24M4 31h13", "M3 12h27l-6-6M33 24H6l6 6", "M18 3a15 15 0 1 0 .01 0zM11 18l5 5 9-10", "M3 26l9-8 6 5 13-14M31 9h-7M31 9v7M2 33h32"];
+    $("#wm").innerHTML = S.logo("wm");
+    $("#grain").style.backgroundImage = S.grainURI(.85, .55); $("#grain").style.opacity = .34;
+    $("#kick").textContent = copy.kicker;
+    var HD = S.head($("#hd"), [[copy.headline, ""], [copy.tail, "g"]]); S.fit($("#hd"), 880, 480);
+    var btop = 512 - ($("#hd").offsetHeight + 60) / 2; $("#kick").style.top = btop.toFixed(1) + "px"; $("#hd").style.top = (btop + 60).toFixed(1) + "px"; /* label and headline sit centred as one block */
+    var w = $("#w"), rail = S.chain(w, { y: RY, ink: C.ink, id: "rf" });
+
+    /* cables: dashed while planned, ink once plugged */
+    var planned = E("g", { fill: "none", stroke: C.fg4, "stroke-width": 1.75, "stroke-dasharray": "9 9", "clip-path": "url(#dc)" }, w), dcr = $("#dcr");
+    var cables = E("g", { fill: "none", stroke: C.ink, "stroke-width": 2, "stroke-linecap": "round" }, w);
+
+    /* the four contracts, each on its own stem */
+    var TILES = TX.map(function (x, i) {
+      var cx = x + TW / 2, stem = E("line", { x1: cx, x2: cx, y1: RY, y2: RY, stroke: C.ink, "stroke-width": 2 }, w), nd = E("circle", { cx: cx, cy: RY, r: 6.5, fill: C.ink }, w), g = E("g", {}, w);
+      var ring = E("rect", { fill: "none", stroke: C.lo, "stroke-width": 2.25 }, g);
+      E("rect", { x: x, y: TY, width: TW, height: TH, rx: 22, fill: "#fff", filter: "url(#sh)" }, g);
+      E("rect", { x: x + .5, y: TY + .5, width: TW - 1, height: TH - 1, rx: 22, fill: "none", stroke: "rgba(12,10,8,.08)" }, g);
+      E("path", { d: GLY[i], transform: "translate(" + (x + 22) + " " + (TY + 24) + ")", fill: "none", stroke: C.ink, "stroke-width": 2.25, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+      var nm = E("text", { x: x + 22, y: TY + TH - 26, "font-size": 27, "letter-spacing": "-.02em" }, g, copy.tiles[i] || "");
+      var nl = nm.getComputedTextLength(); if (nl > TW - 40) nm.setAttribute("font-size", (27 * (TW - 40) / nl).toFixed(2));
+      var d = E("circle", { cx: x + TW - 28, cy: TY + 32, r: 7, fill: C.fg4 }, g);
+      var px = PX[i], dd = "M" + px + " " + CB + "C" + px + " " + (CB + 84) + " " + cx + " " + (TY - 84) + " " + cx + " " + TY;
+      E("path", { d: dd }, planned);
+      var path = E("path", { d: dd, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, cables);
+      return { x: x, cx: cx, g: g, stem: stem, nd: nd, d: d, ring: ring, path: path, len: path.getTotalLength() };
+    });
+
+    /* the product: first a dashed outline with crosshairs at its corners, then a card */
+    var card = E("g", {}, w), cring = E("rect", { fill: "none", stroke: C.lo, "stroke-width": 2.25 }, card);
+    var cross = E("path", { d: [[CX0, CY0], [CX0 + CW, CY0], [CX0, CB], [CX0 + CW, CB]].map(function (p) { return "M" + (p[0] - 14) + " " + p[1] + "h28M" + p[0] + " " + (p[1] - 14) + "v28"; }).join(""), stroke: C.ink, "stroke-opacity": .42, "stroke-width": 1.5, fill: "none" }, card);
+    var mk = E("mask", { id: "om", maskUnits: "userSpaceOnUse", x: CX0 - 10, y: CY0 - 10, width: CW + 20, height: CH + 20 }, w.querySelector("defs"));
+    var mdraw = E("rect", { x: CX0, y: CY0, width: CW, height: CH, rx: 26, fill: "none", stroke: "#fff", "stroke-width": 8, pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, mk);
+    var outline = E("rect", { x: CX0, y: CY0, width: CW, height: CH, rx: 26, fill: "none", stroke: C.fg3, "stroke-width": 1.75, "stroke-dasharray": "10 9", mask: "url(#om)" }, card);
+    var face = E("g", {}, card);
+    E("rect", { x: CX0, y: CY0, width: CW, height: CH, rx: 26, fill: "#fff", filter: "url(#sh)" }, face);
+    E("rect", { x: CX0 + .5, y: CY0 + .5, width: CW - 1, height: CH - 1, rx: 26, fill: "none", stroke: "rgba(12,10,8,.08)" }, face);
+    var title = E("text", { x: CX0 + 40, y: CY0 + 80, "font-size": 46, "letter-spacing": "-.028em" }, face, copy.cardTitle);
+    var sub = E("text", { y: CY0 + 78, "font-size": 24, class: "m", style: "fill:#8A8680" }, face, String(copy.cardSub).toUpperCase());
+    var pill = E("rect", { y: CY0 + 38, height: 54, rx: 27 }, face), pillD = E("circle", { cy: CY0 + 65, r: 6.5 }, face), pillT = E("text", { y: CY0 + 74.5, "font-size": 27, "letter-spacing": "-.012em" }, face);
+    function tw(s) { pillT.textContent = s; return pillT.getComputedTextLength(); }
+    var PW = [tw(copy.pillBefore) + 70, tw(copy.pillAfter) + 70], PR = CX0 + CW - 36;
+    /* a long title shrinks to clear the status pill; the small label shows only if there is room for it */
+    var avail = PR - Math.max(PW[0], PW[1]) - 24 - (CX0 + 40), tl = title.getComputedTextLength();
+    if (tl > avail) { title.setAttribute("font-size", (46 * avail / tl).toFixed(2)); tl = avail; }
+    sub.setAttribute("x", (CX0 + 40 + tl + 24).toFixed(1)); if (tl + 24 + sub.getComputedTextLength() > avail) sub.style.display = "none";
+    /* the market inside the card: flat while waiting, a live line once plugged */
+    var SX0 = CX0 + 40, SX1 = CX0 + CW - 40, SY = CY0 + 132;
+    var flat = E("line", { x1: SX0, x2: SX1, y1: SY + 30, y2: SY + 30, stroke: C.rail, "stroke-width": 2, "stroke-dasharray": "3 9", "stroke-linecap": "round" }, face);
+    var spark = E("path", { fill: "none", stroke: C.ink, "stroke-width": 2.5, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1 }, face), sparkD = E("circle", { r: 5.5, fill: C.ink }, face);
+    function sparkPath(t) {
+      var d = "", last, n = 46;
+      for (var k = 0; k < n; k++) { var u = k / (n - 1), ph = t * 1.15 - (1 - u) * 5.4, v = .55 + .26 * Math.sin(ph) + .15 * Math.sin(ph * 2.3 + 1.3) + .07 * Math.sin(ph * 5.1) - u * .16; last = [SX0 + u * (SX1 - SX0), SY + v * 48]; d += (k ? "L" : "M") + last[0].toFixed(1) + " " + last[1].toFixed(1); }
+      return [d, last];
+    }
+    var PORTS = PX.map(function (x) { return E("circle", { cx: x, cy: CB, r: 7.5, fill: "#fff", stroke: C.ink, "stroke-width": 2 }, w); });
+    var SOCKS = TILES.map(function (tl) { return E("circle", { cx: tl.cx, cy: TY, r: 0, fill: C.lo }, w); });
+    var HEADS = TILES.map(function () { return E("circle", { r: 9, fill: C.lo, opacity: 0 }, w); });
+    var pulse = E("circle", { r: 8.5, fill: C.lo, opacity: 0 }, w);
+    var kick = $("#kick"), clE = $("#cl"), crE = $("#cr"), blk = $("#blk");
+
+    return { dur: DUR, render: function (t) {
+      rail(eo(span(t, 0, .6)), t, span(t, .2, .7));
+      var la = eo(span(t, .7, 1.3)); clE.style.opacity = crE.style.opacity = la; clE.style.transform = crE.style.transform = "translateY(" + ((1 - la) * 10).toFixed(2) + "px)";
+      blk.textContent = S.fmt(S.block(t));
+      var ka = eo(span(t, .15, .8)); kick.style.opacity = ka; kick.style.transform = "translateY(" + ((1 - ka) * 12).toFixed(2) + "px)";
+      S.rise(HD, t, .25);
+
+      /* the contracts rise from the chain */
+      var live = t >= LIVE;
+      TILES.forEach(function (tl, i) {
+        var st = eo(span(t, .5 + i * .1, .9 + i * .1)), a = eo(span(t, .6 + i * .1, 1.3 + i * .1));
+        A(tl.stem, { y1: (RY - (RY - TY - TH) * st).toFixed(2) }); tl.nd.setAttribute("opacity", span(t, .5 + i * .1, .6 + i * .1));
+        A(tl.g, { opacity: a, transform: "translate(0 " + ((1 - a) * 44).toFixed(2) + ")" });
+        /* Plug: the cable draws behind a Dawn head, the socket fills, the tile answers with one ring */
+        var c0 = 3.2 + i * .1, hit = c0 + .7, cp = eio(span(t, c0, hit));
+        tl.path.setAttribute("stroke-dashoffset", (1 - cp).toFixed(4));
+        var pt = tl.path.getPointAtLength(tl.len * cp); A(HEADS[i], { cx: pt.x.toFixed(2), cy: pt.y.toFixed(2), opacity: t >= c0 && t < hit ? 1 : 0 });
+        A(SOCKS[i], { r: (7.5 * eo(span(t, hit, hit + .3))).toFixed(2), fill: mix(C.lo, C.ink, span(t, hit + .4, hit + .9)) }); /* the socket lands in Dawn, then settles to ink: connected */
+        var rp = span(t, hit, hit + .7), gr = 5 + 10 * eo(rp);
+        A(tl.ring, { x: tl.x - gr, y: TY - gr, width: TW + 2 * gr, height: TH + 2 * gr, rx: 22 + gr, opacity: t >= hit ? (1 - rp).toFixed(3) : 0 });
+        tl.d.setAttribute("fill", t >= hit ? C.green : C.fg4);
+      });
+
+      /* Draw: crosshairs, then the outline, then the planned cables; then the card becomes real */
+      var real = eo(span(t, 2.5, 3.1)), gone = span(t, 2.5, 2.9);
+      cross.setAttribute("opacity", (span(t, 1.3, 1.5) * (1 - gone)).toFixed(3));
+      mdraw.setAttribute("stroke-dashoffset", (1 - eio(span(t, 1.4, 2.2))).toFixed(4)); outline.setAttribute("opacity", (1 - gone).toFixed(3));
+      dcr.setAttribute("height", ((TY - CB) * eio(span(t, 1.9, 2.4))).toFixed(1));
+      A(face, { opacity: real, transform: "translate(0 " + ((1 - real) * 12).toFixed(2) + ")" });
+      PORTS.forEach(function (p, i) { p.setAttribute("opacity", span(t, 2.7 + i * .05, 2.9 + i * .05)); });
+      var pw = PW[live ? 1 : 0], px = PR - pw;
+      A(pill, { x: px.toFixed(1), width: pw.toFixed(1), fill: live ? C.greenWash : C.panel }); A(pillD, { cx: (px + 27).toFixed(1), fill: live ? C.green : C.fg4 });
+      A(pillT, { x: (px + 46).toFixed(1) }); pillT.style.fill = live ? C.greenDeep : C.fg2; pillT.textContent = live ? copy.pillAfter : copy.pillBefore;
+      var lr = span(t, LIVE, LIVE + .7), g2 = 5 + 13 * eo(lr);
+      A(cring, { x: CX0 - g2, y: CY0 - g2, width: CW + 2 * g2, height: CH + 2 * g2, rx: 26 + g2, opacity: live ? (1 - lr).toFixed(3) : 0 });
+      var sp = sparkPath(t), sd = eo(span(t, LIVE, LIVE + .9));
+      A(spark, { d: sp[0], "stroke-dasharray": sd.toFixed(4) + " 1", opacity: sd > .001 ? 1 : 0 }); A(sparkD, { cx: sp[1][0], cy: sp[1][1], opacity: sd > .97 ? 1 : 0 });
+      flat.setAttribute("opacity", (1 - span(t, LIVE, LIVE + .3)).toFixed(3));
+
+      /* once live, an order runs product to contract to chain, one every 400 ms */
+      var P0 = LIVE + .3, per = .4, PEND = P0 + Math.floor((DUR - .35 - P0) / per) * per; /* the last frame is the poster: no order mid-flight */
+      if (t >= P0 && t < PEND) {
+        var n = Math.floor((t - P0) / per + 1e-6), u = ((t - P0) - n * per) / per, tl = TILES[[0, 2, 1, 3][n % 4]], x, y, o = 1;
+        if (u < .6) { var p2 = tl.path.getPointAtLength(tl.len * eio(u / .6)); x = p2.x; y = p2.y; }
+        else if (u < .75) { x = tl.cx; y = TY; o = 0; }
+        else { x = tl.cx; y = lerp(TY + TH, RY, (u - .75) / .25); }
+        A(pulse, { cx: x.toFixed(2), cy: y.toFixed(2), opacity: o });
+      } else pulse.setAttribute("opacity", 0);
+    } };
+  }
+});
+})();
+</script>
+</body>
+</html>
