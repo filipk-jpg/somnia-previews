@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-page="guide" data-base="./">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somnia · Brand upgrade preview</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..500&family=Source+Code+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/upgrade.css">
+<style>
+.top { max-width: 1280px; margin: 0 auto; padding: 0 48px; height: 68px; display: flex; align-items: center; gap: 32px; }
+.top nav { margin-left: auto; display: flex; gap: 28px; font-size: 15px; color: var(--body); }
+.top nav a:hover { color: var(--ink); }
+
+/* Opening */
+.open { padding-block: 88px 96px; display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 64px; align-items: center; }
+.open .lede { max-width: 480px; margin-top: 28px; }
+.open .actions { margin-top: 36px; }
+.window { position: relative; border-radius: 28px; padding: 22px; display: block; }
+.thumb { position: relative; z-index: 1; display: block; aspect-ratio: 1440 / 900; border-radius: 14px; overflow: hidden; background: var(--canvas); box-shadow: 0 0 0 0.5px rgb(120 44 12 / 0.22), 0 24px 48px -30px rgb(120 44 12 / 0.6); }
+.thumb iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+
+/* The six changes */
+.six h3 { margin-bottom: 8px; }
+.six p { font-size: 15px; color: var(--body); max-width: 300px; }
+.six > *:nth-child(n + 4) { border-top: 1px solid var(--line); }
+.six > *:nth-child(4) { border-left: 0; }
+
+/* Surfaces */
+.swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.sw-tile { position: relative; height: 132px; border-radius: 16px; overflow: hidden; box-shadow: var(--ring); }
+.swatches h3 { margin-top: 14px; font-size: 15px; }
+.swatches p { font-size: 13px; color: var(--mute); }
+.swatches p.mono { font-size: 12px; margin-top: 2px; }
+.nest { margin-top: 32px; padding: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: center; }
+.nest-a { position: relative; border-radius: 22px; padding: 44px 28px 28px; }
+.nest-b { position: relative; z-index: 1; border-radius: 18px; padding: 44px 24px 24px; background-color: var(--panel); background-image: var(--grain-d), var(--grain-l); box-shadow: 0 0 0 0.5px rgb(120 44 12 / 0.2); }
+.nest-c { border-radius: 14px; padding: 44px 20px 20px; position: relative; }
+.nest-d { display: flex; gap: 10px; flex-wrap: wrap; }
+.nest .lab { position: absolute; left: 24px; top: 14px; z-index: 2; font-size: 13px; color: var(--body); }
+.nest-a > .lab { left: 28px; color: var(--ink); }
+.nest-c > .lab { left: 20px; }
+.rules li { padding: 16px 0; border-top: 1px solid var(--line-2); font-size: 15px; color: var(--body); }
+.rules li:last-child { border-bottom: 1px solid var(--line-2); }
+.rules b { display: block; font-weight: 500; color: var(--ink); }
+
+/* Buttons */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.demo { border-radius: 20px; padding: 20px 20px 24px; }
+.demo .stagebox { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px 22px; flex-wrap: wrap; min-height: 200px; border-radius: 12px; padding: 24px; }
+.demo .cap { display: flex; justify-content: space-between; gap: 16px; margin: 20px 8px 0; font-size: 15px; }
+.demo .cap span { color: var(--mute); }
+.btn-old { display: inline-flex; align-items: center; height: 48px; padding: 0 22px; border-radius: 9px; background: linear-gradient(180deg, #ffb595 0%, #ff9a76 48%, #f4875f 100%); color: #fff; font: 500 15.5px/1 var(--sans); letter-spacing: -0.01em; text-shadow: 0 1px 0 rgb(122 44 12 / 0.42), 0 1px 3px rgb(122 44 12 / 0.3), 0 0 14px rgb(176 67 25 / 0.3); box-shadow: inset 0 1px 0 rgb(255 236 226 / 0.9), inset 0 -1px 0 rgb(90 30 10 / 0.16), 0 0 0 1px rgb(176 67 25 / 0.22), 0 6px 16px -10px rgb(176 67 25 / 0.35); }
+.grounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.ground { position: relative; display: flex; align-items: center; justify-content: center; height: 150px; border-radius: 20px; overflow: hidden; }
+.ground.paper { background-color: var(--panel); background-image: var(--grain-d), var(--grain-l); }
+.ground.dark { background: radial-gradient(70% 90% at 50% 100%, rgb(255 150 112 / 0.2), rgb(255 150 112 / 0) 70%), var(--night); }
+
+/* Type */
+.type-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 32px; align-items: baseline; padding: 26px 48px; border-top: 1px solid var(--line); }
+.type-rows > div:first-child { border-top: 0; }
+.type-rows .spec { font-size: 14px; color: var(--mute); }
+.type-rows .spec b { display: block; font-weight: 400; color: var(--ink); font-size: 15px; }
+
+/* Less to read */
+.ba { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.ba-card { border-radius: 20px; padding: 12px 12px 22px; display: flex; flex-direction: column; }
+.ba-card .card { flex: 1; padding: 32px 32px 34px; border-radius: 12px; }
+.ba-card .cap { display: flex; justify-content: space-between; margin: 18px 10px 0; font-size: 15px; }
+.ba-card .cap span { color: var(--mute); }
+.old-eyebrow { display: flex; align-items: center; gap: 10px; font: 500 11px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember); }
+.old-eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+.old h4, .new h4 { margin: 18px 0 16px; font-size: 27px; line-height: 1.1; letter-spacing: -0.03em; font-weight: 400; }
+.new h4 { margin-top: 0; }
+.old h4 i, .new h4 i { font-style: normal; color: var(--mute); }
+.old p { font-size: 13.5px; line-height: 1.55; color: var(--body); margin-bottom: 10px; }
+.old ol { margin-top: 18px; border-top: 1px solid var(--line); }
+.old ol li { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 17px; letter-spacing: -0.02em; }
+.old ol li span { font: 500 10px var(--mono); letter-spacing: 0.08em; color: var(--mute); }
+.new p { font-size: 15px; line-height: 1.5; color: var(--body); max-width: 340px; }
+.new ol { margin-top: 26px; border-top: 1px solid var(--line); }
+.new ol li { padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 19px; letter-spacing: -0.02em; color: var(--mute); }
+.new ol li:first-child { color: var(--ink); }
+.cut { margin-top: 28px; }
+.cut > div { display: flex; flex-direction: column; gap: 6px; }
+.cut s { color: var(--mute); font-size: 15px; text-decoration-color: rgb(12 10 8 / 0.4); }
+.cut b { font-weight: 500; font-size: 15px; }
+
+/* What stays */
+.stays .logo { height: 30px; }
+.stays h3 { margin-top: 22px; }
+.stays p { font-size: 15px; color: var(--body); margin-top: 6px; max-width: 250px; }
+.stays .vis { height: 84px; display: flex; align-items: center; }
+.ramp { display: flex; gap: 6px; }
+.ramp i { width: 34px; height: 34px; border-radius: 9px; }
+.aa { font-size: 44px; letter-spacing: -0.04em; line-height: 1; }
+.aa span { font: 400 22px var(--mono); letter-spacing: 0; color: var(--mute); margin-left: 12px; }
+.verbs svg { width: 150px; height: auto; }
+
+/* Applied */
+.applied { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.applied a { display: block; border-radius: 20px; padding: 12px 12px 22px; transition: background-color 0.4s; }
+.applied a:hover { background-color: var(--panel-2); }
+.applied .thumb { box-shadow: var(--ring); border-radius: 12px; }
+.applied .cap { display: flex; justify-content: space-between; align-items: center; margin: 18px 10px 0; }
+
+/* Decisions */
+.decide > div { padding: 32px 48px 36px; }
+.decide p { font-size: 15px; color: var(--body); margin-top: 8px; max-width: 300px; }
+
+@media (max-width: 1080px) {
+  .open, .nest, .pair, .ba, .applied { grid-template-columns: minmax(0, 1fr); }
+  .nest { padding: 20px; }
+  .type-rows .display { font-size: 40px !important; }
+  .top nav { gap: 18px; }
+  .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grounds { grid-template-columns: minmax(0, 1fr); }
+  .top { padding: 0 24px; }
+  .type-rows > div { grid-template-columns: minmax(0, 1fr); padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span data-logo></span>
+  <nav aria-label="Preview pages"><a href="homepage/">Homepage</a><a href="social/">Social posts</a></nav>
+</header>
+
+<main class="page">
+
+  <section class="sec open">
+    <div>
+      <h1 class="display">The same Somnia, <i>with texture, layers and less to read.</i></h1>
+      <p class="lede">An upgrade to how somnia.network looks, not a rebrand. The logo, the type, Dawn and the motion guide stay. Six things change.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="homepage/">See the homepage</a>
+        <a class="btn btn-secondary" href="social/">See the social posts</a>
+      </div>
+    </div>
+    <a class="window" href="homepage/" aria-label="Open the homepage example">
+      <div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="thumb"><iframe src="homepage/" title="Homepage example" tabindex="-1" scrolling="no"></iframe></span>
+    </a>
+  </section>
+
+  <!-- Six changes -->
+  <section class="sec flush">
+    <div class="cells six">
+      <div><h3 class="h3">Paper, not white</h3><p>The page sits on warm paper. Panels carry a fine grain. Cards stay clean white.</p></div>
+      <div><h3 class="h3">Layers</h3><p>Field, panel, card, chip. Every visual is built from surfaces stacked on each other.</p></div>
+      <div><h3 class="h3">Solid buttons</h3><p>One flat fill. No gradient face and no shadow underneath.</p></div>
+      <div><h3 class="h3">Blocks</h3><p>Two rails frame the page and a hairline closes every section, so each block sits in its own cell.</p></div>
+      <div><h3 class="h3">Less to read</h3><p>No eyebrow labels, no numbering, and one sentence per section.</p></div>
+      <div><h3 class="h3">Motion stays</h3><p>The same loops and the same ten verbs. Nothing new moves.</p></div>
+    </div>
+  </section>
+
+  <!-- Surfaces -->
+  <section class="sec" id="surfaces">
+    <div class="head">
+      <h2 class="h2">Six surfaces. <i>Each one sits on another.</i></h2>
+      <div class="head-side"><p class="lede">Depth comes from stacking warm surfaces, not from shadows. Grain goes on the grounds and never on a card.</p></div>
+    </div>
+    <div class="swatches">
+      <div><div class="sw-tile" style="background:#fcfbf9"></div><h3 class="h3">Canvas</h3><p class="mono">#FCFBF9</p><p>The page</p></div>
+      <div><div class="sw-tile" style="background-color:#f4f2ee;background-image:var(--grain-d),var(--grain-l)"></div><h3 class="h3">Panel</h3><p class="mono">#F4F2EE + grain</p><p>Holds a visual</p></div>
+      <div><div class="sw-tile" style="background:#fff"></div><h3 class="h3">Card</h3><p class="mono">#FFFFFF</p><p>Holds content</p></div>
+      <div><div class="sw-tile" style="background:#e9e5df"></div><h3 class="h3">Stone</h3><p class="mono">#E9E5DF</p><p>Wells and idle cells</p></div>
+      <div><div class="sw-tile"><div class="field"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3 class="h3">Dawn field</h3><p class="mono">#FF9670 + lights</p><p>One moment in view</p></div>
+      <div><div class="sw-tile" style="background:#07070a"><div class="night-art" style="--horizon:72%"><div class="horizon"></div></div></div><h3 class="h3">Night</h3><p class="mono">#07070A</p><p>One band per page</p></div>
+    </div>
+
+    <div class="nest panel">
+      <div class="nest-a">
+        <div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="lab">Field</span>
+        <div class="nest-b">
+          <span class="lab">Panel</span>
+          <div class="nest-c card">
+            <span class="lab">Card</span>
+            <div class="nest-d"><span class="chip">Chip</span><span class="chip core"><i class="dot-live"></i>Live</span><span class="chip soon">Soon</span></div>
+          </div>
+        </div>
+      </div>
+      <ul class="rules">
+        <li><b>Grain on the ground.</b>Panels, fields and night carry it. White cards never do.</li>
+        <li><b>A ring, not a shadow.</b>Cards lift with a half-pixel ring and a whisper of shade.</li>
+        <li><b>One Dawn field in view.</b>Two per page at most.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Buttons -->
+  <section class="sec" id="buttons">
+    <div class="head">
+      <h2 class="h2">Solid buttons. <i>No gradient, no shadow underneath.</i></h2>
+      <div class="head-side"><p class="lede">Ink is the default, which keeps Dawn for the things that move. Use the bar at the bottom to see solid Dawn instead.</p></div>
+    </div>
+    <div class="pair">
+      <div class="demo panel">
+        <div class="stagebox card"><span class="btn-old">Learn more</span></div>
+        <div class="cap"><b class="h3">Today</b><span>Gradient face, lit edges, drop shadow</span></div>
+      </div>
+      <div class="demo panel">
+        <div class="stagebox card"><a class="btn btn-primary" href="#buttons">Explore the platform</a><a class="btn btn-secondary" href="#buttons">Contact us</a><a class="link" href="#buttons">Read the docs</a></div>
+        <div class="cap"><b class="h3">Upgraded</b><span>Primary, secondary, text link</span></div>
+      </div>
+    </div>
+    <div class="grounds">
+      <div class="ground paper"><a class="btn btn-primary" href="#buttons">Create a venue</a></div>
+      <div class="ground on-field"><div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><a class="btn btn-primary over" href="#buttons">Create a venue</a></div>
+      <div class="ground dark on-night"><a class="btn btn-primary" href="#buttons">Create a venue</a></div>
+    </div>
+  </section>
+
+  <!-- Type and spacing -->
+  <section class="sec" id="type">
+    <div class="head" style="margin-bottom:-48px">
+      <h2 class="h2">Quieter type, <i>more room around it.</i></h2>
+      <div class="head-side"><p class="lede">Still Inter at regular weight. Sizes come down a step, and hierarchy is size and grey, never bold.</p></div>
+    </div>
+  </section>
+  <section class="sec flush">
+    <div class="type-rows">
+      <div><p class="display" style="font-size:64px">The market infrastructure</p><p class="spec"><b>Display</b>Up to 68 px, was 80 px</p></div>
+      <div><p class="h2">Every layer of the market. <i>One ecosystem.</i></p><p class="spec"><b>Section head</b>40 px, ink then grey</p></div>
+      <div><p class="h3">Shared order books</p><p class="spec"><b>Title</b>17 px, medium</p></div>
+      <div><p class="lede" style="max-width:560px">Every venue connects to the same matching contracts, oracle and indexer.</p><p class="spec"><b>Body</b>18 px lead, 15 px in cards</p></div>
+      <div><p class="mono" style="font-size:14px;color:var(--body)">Block 486,858,953 · 412 ms</p><p class="spec"><b>Values</b>Source Code Pro, for numbers and code only</p></div>
+      <div><p class="small" style="color:var(--ink)">Sections 112 px · head to visual 56 px · cells 32 px · everything on an 8 px step</p><p class="spec"><b>Spacing</b>One rhythm for every page</p></div>
+    </div>
+  </section>
+
+  <!-- Less to read -->
+  <section class="sec" id="copy">
+    <div class="head">
+      <h2 class="h2">Less to read. <i>Nothing that looks generated.</i></h2>
+      <div class="head-side"><p class="lede">The same section from the homepage, before and after. The point, one sentence, then the product.</p></div>
+    </div>
+    <div class="ba">
+      <div class="ba-card panel">
+        <div class="card old">
+          <div class="old-eyebrow">Platform</div>
+          <h4>Every layer of the market. <i>One interconnected ecosystem.</i></h4>
+          <p>Somnia brings market execution, real-time data, AI-powered automation, settlement and credit together on a single chain.</p>
+          <p>Somnia Markets powers order books and matching. Somnia Oracle and Price Feeds deliver onchain market data, while Somnia Agents enable intelligent automation. USDso and Somnia Lend support settlement and credit.</p>
+          <p>Together, these components form a unified, EVM-compatible infrastructure connecting markets, applications and participants.</p>
+          <ol><li>Markets <span>01</span></li><li>Data <span>02</span></li><li>Agents <span>03</span></li></ol>
+        </div>
+        <div class="cap"><b class="h3">Today</b><span>Label, three paragraphs, numbering</span></div>
+      </div>
+      <div class="ba-card panel">
+        <div class="card new">
+          <h4>Every layer of the market. <i>One interconnected ecosystem.</i></h4>
+          <p>Execution, data, automation, settlement and credit, on one EVM-compatible chain.</p>
+          <ol><li>Markets</li><li>Data</li><li>Agents</li></ol>
+        </div>
+        <div class="cap"><b class="h3">Upgraded</b><span>The point, one sentence</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec flush">
+    <div class="cells cut">
+      <div><s>Mono caps labels above headings</s><b>The heading starts the section</b></div>
+      <div><s>01, 02, 03 beside list items</s><b>The order is the numbering</b></div>
+      <div><s>Paragraphs that explain the diagram</s><b>The diagram explains itself</b></div>
+    </div>
+  </section>
+
+  <!-- What stays -->
+  <section class="sec" id="stays" style="padding-bottom:64px">
+    <h2 class="h2">What stays <i>exactly as it is.</i></h2>
+  </section>
+  <section class="sec flush">
+    <div class="cells stays" style="--n:4">
+      <div><div class="vis"><span data-logo></span></div><h3 class="h3">The logo</h3><p>Ink on light, white on night, ink on Dawn.</p></div>
+      <div><div class="vis"><div class="aa">Aa<span>01</span></div></div><h3 class="h3">The type</h3><p>Inter for reading, Source Code Pro for values.</p></div>
+      <div><div class="vis"><div class="ramp"><i style="background:#ffc2a6"></i><i style="background:#ff9670"></i><i style="background:#e8673f"></i><i style="background:#bc4a1c"></i><i style="background:#fff0e8;box-shadow:inset 0 0 0 1px rgb(12 10 8 / .08)"></i></div></div><h3 class="h3">Dawn</h3><p>The one colour, for what moves and what matters.</p></div>
+      <div><div class="vis verbs"><svg viewBox="0 0 150 44" aria-hidden="true"><path id="gv" d="M4 34C44 34 40 12 78 12H132" fill="none" stroke="#d8d4ce"/><rect x="132" y="9.5" width="5" height="5" fill="#0c0a08"/><g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="3s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.4;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#gv"/></animateMotion><animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.04;.42;.5;1"/></g></svg></div><h3 class="h3">The motion</h3><p>Monoline drawings, the ten verbs, 100 ms blocks.</p></div>
+    </div>
+  </section>
+
+  <!-- Applied -->
+  <section class="sec" id="applied">
+    <div class="head">
+      <h2 class="h2">See it applied.</h2>
+      <div class="head-side"><p class="lede">Both pages are live, so the loops run and the button switch works on them too.</p></div>
+    </div>
+    <div class="applied">
+      <a class="panel" href="homepage/"><span class="thumb"><iframe src="homepage/" title="Homepage example" tabindex="-1" scrolling="no" loading="lazy" data-y="1450"></iframe></span><div class="cap"><b class="h3">Homepage</b><span class="link">Open</span></div></a>
+      <a class="panel" href="social/"><span class="thumb"><iframe src="social/" title="Social posts" tabindex="-1" scrolling="no" loading="lazy" data-y="520"></iframe></span><div class="cap"><b class="h3">Social posts</b><span class="link">Open</span></div></a>
+    </div>
+  </section>
+
+  <!-- Decisions -->
+  <section class="sec" style="padding-bottom:64px">
+    <h2 class="h2">Three decisions <i>for the call.</i></h2>
+  </section>
+  <section class="sec flush">
+    <div class="cells decide">
+      <div><h3 class="h3">Ink or Dawn buttons</h3><p>Ink is built as the default. Solid Dawn is one click away in the bar below.</p></div>
+      <div><h3 class="h3">Warm canvas everywhere</h3><p>Moving every page from white to warm paper, or only the homepage first.</p></div>
+      <div><h3 class="h3">Investor row</h3><p>A still grid in cells, as shown, or the moving marquee the site has today.</p></div>
+    </div>
+  </section>
+  <section class="sec" style="padding-block:40px 120px"><p class="small" style="color:var(--mute)">Work in progress, 9 December 2026. Not final and not for distribution.</p></section>
+</main>
+
+<script src="assets/upgrade.js"></script>
+<script>
+(function () {
+  // Live thumbnails: a 1440 px page scaled to its frame.
+  var thumbs = document.querySelectorAll(".thumb");
+  function fit() {
+    thumbs.forEach(function (t) {
+      var f = t.querySelector("iframe");
+      f.style.transform = "scale(" + t.clientWidth / 1440 + ")";
+    });
+  }
+  thumbs.forEach(function (t) {
+    var f = t.querySelector("iframe"), y = f.getAttribute("data-y");
+    if (y) f.addEventListener("load", function () { try { f.contentWindow.scrollTo({ top: Number(y), behavior: "instant" }); } catch (e) {} });
+  });
+  fit();
+  window.addEventListener("resize", fit);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,593 @@
+/*
+ * Somnia brand upgrade: one stylesheet for the guide, the homepage example and the social posts,
+ * so the three can't drift apart. Tokens first, then the parts every page is built from.
+ */
+
+:root {
+  /* Surfaces: three warm layers, never white on white */
+  --canvas: #fcfbf9;
+  --panel: #f4f2ee;
+  --panel-2: #efece7;
+  --stone: #e9e5df;
+  --card: #ffffff;
+
+  /* Ink and warm greys */
+  --ink: #0c0a08;
+  --body: #5c5955;
+  --mute: #8a8680;
+  --faint: #b4b0aa;
+  --line: rgb(12 10 8 / 0.08);
+  --line-2: rgb(12 10 8 / 0.15);
+  --rail: #d8d4ce;
+
+  /* Dawn, the one colour */
+  --dawn: #ff9670;
+  --dawn-hi: #ffc2a6;
+  --dawn-lo: #e8673f;
+  --ember: #bc4a1c;
+  --tint: #fff0e8;
+
+  /* Night */
+  --night: #07070a;
+  --night-card: #0d0c10;
+  --night-inset: #0b0a0e;
+  --n-fg: #f5f3ef;
+  --n-fg-2: #aaa6a0;
+  --n-fg-3: #77736d;
+
+  --green: #1fa463;
+
+  --sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Source Code Pro", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* A card's edge: a half-pixel ring and a whisper of shadow. Nothing heavier. */
+  --ring: 0 0 0 0.5px rgb(12 10 8 / 0.16), 0 1px 1px rgb(12 10 8 / 0.03), 0 2px 5px rgb(12 10 8 / 0.04);
+  --ring-lift: 0 0 0 0.5px rgb(12 10 8 / 0.16), 0 1px 1px rgb(12 10 8 / 0.03), 0 14px 32px -18px rgb(12 10 8 / 0.22);
+
+  /* Paper grain: dark and light specks from one turbulence, drawn once and tiled. */
+  --grain-d: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.7' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .07 0 0 0 0 .04 .46 0 0 0 -.195'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-l: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -.62 0 0 0 .37'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* The denser grain for Dawn fields and night */
+  --grain-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .1 0 0 0 0 .03 1.2 0 0 0 -.44'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-w: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -1.1 0 0 0 .64'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  /* The primary button. Ink by default; the preview switch swaps in solid Dawn. */
+  --btn-bg: var(--ink);
+  --btn-bg-hover: #2b2723;
+  --btn-fg: #ffffff;
+}
+:root[data-btn="dawn"] {
+  --btn-bg: #e8673f;
+  --btn-bg-hover: #d9592f;
+  --btn-fg: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 17px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+}
+svg {
+  display: block;
+}
+:focus-visible {
+  outline: 2px solid var(--dawn-lo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+/* ---------- Type ---------- */
+
+.display {
+  font-size: clamp(44px, 4.9vw, 68px);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.h2 {
+  font-size: clamp(30px, 3vw, 40px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+/* Two-tone: ink states the point, grey finishes the sentence. */
+.h2 i,
+.display i {
+  font-style: normal;
+  color: var(--mute);
+}
+.h3 {
+  font-size: 17px;
+  line-height: 1.4;
+  letter-spacing: -0.008em;
+  font-weight: 500;
+}
+.lede {
+  font-size: 18px;
+  line-height: 1.5;
+  letter-spacing: -0.006em;
+  color: var(--body);
+}
+.small {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--body);
+}
+.dawn-word {
+  color: var(--dawn-lo);
+}
+
+/* ---------- Buttons: solid, flat, no shadow under them ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 10px;
+  font: 500 15px/1 var(--sans);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  transition:
+    background-color 0.35s var(--ease),
+    color 0.35s var(--ease),
+    box-shadow 0.35s var(--ease);
+}
+.btn-primary {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+}
+.btn-primary:hover {
+  background: var(--btn-bg-hover);
+}
+.btn-secondary {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--ring);
+}
+.btn-secondary:hover {
+  background: var(--panel);
+}
+.btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 14px;
+}
+/* On a Dawn field or on night the solid button is white with an ink label. */
+.on-field .btn-primary,
+:root:not([data-btn="dawn"]) .on-night .btn-primary {
+  background: #ffffff;
+  color: var(--ink);
+}
+.on-field .btn-primary:hover,
+:root:not([data-btn="dawn"]) .on-night .btn-primary:hover {
+  background: var(--tint);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+.link::after {
+  content: "→";
+  transition: transform 0.35s var(--ease);
+}
+.link:hover::after {
+  transform: translateX(3px);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+/* ---------- The frame: two rails bound the column, a hairline crosses the page at every section ---------- */
+
+.page {
+  position: relative;
+  max-width: 1280px;
+  margin: 0 auto;
+  border-inline: 1px solid var(--line);
+}
+.sec {
+  position: relative;
+  padding: 112px 48px;
+}
+.sec::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  height: 1px;
+  background: var(--line);
+  pointer-events: none;
+}
+.sec.tight {
+  padding-block: 0;
+}
+.sec.flush {
+  padding: 0;
+}
+
+/* A section's head: the point on the left, one sentence and one action on the right. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  gap: 32px 64px;
+  align-items: end;
+  margin-bottom: 56px;
+}
+.head .h2 {
+  max-width: 600px;
+}
+.head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Cells: a ruled row that hangs from the rails. */
+.cells {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+}
+.cells > * {
+  padding: 32px 48px 36px;
+  border-left: 1px solid var(--line);
+}
+.cells > *:first-child {
+  border-left: 0;
+}
+
+/* ---------- Surfaces ---------- */
+
+/* Panel: warm paper with grain in it. */
+.panel {
+  position: relative;
+  border-radius: 24px;
+  background-color: var(--panel);
+  background-image: var(--grain-d), var(--grain-l);
+}
+/* Card: clean white, lifted by a ring. Grain never touches it. */
+.card {
+  position: relative;
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--ring);
+}
+/* Drafting: paper with the 22 px grid at 5%. */
+.drafting {
+  background-image:
+    var(--grain-d), var(--grain-l),
+    linear-gradient(rgb(12 10 8 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(12 10 8 / 0.05) 1px, transparent 1px);
+  background-size:
+    220px 220px,
+    180px 180px,
+    22px 22px,
+    22px 22px;
+  background-position:
+    0 0,
+    0 0,
+    -1px -1px,
+    -1px -1px;
+}
+
+/* The Dawn field: six lights drifting under dense grain. Sits behind its siblings. */
+.field {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--dawn);
+  z-index: 0;
+}
+.field i {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(34px);
+  will-change: transform;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+.field i:nth-child(1) { background: #db5f2e; width: 80%; aspect-ratio: 1; left: -28%; top: -34%; opacity: 0.3; }
+.field i:nth-child(2) { background: #f07a4e; width: 94%; aspect-ratio: 1; left: 25%; top: 44%; opacity: 0.42; animation-duration: 34s; animation-delay: -8s; }
+.field i:nth-child(3) { background: #ffd3be; width: 62%; aspect-ratio: 1; left: 54%; top: -18%; opacity: 0.95; animation-duration: 30s; animation-delay: -14s; }
+.field i:nth-child(4) { background: #e8673f; width: 72%; aspect-ratio: 1; left: -28%; top: 60%; opacity: 0.34; animation-duration: 38s; animation-delay: -4s; }
+.field i:nth-child(5) { background: #ffe9dd; width: 52%; aspect-ratio: 1; left: 62%; top: 72%; opacity: 0.8; animation-duration: 28s; animation-delay: -18s; }
+.field i:nth-child(6) { background: #ffc2a6; width: 48%; aspect-ratio: 1; left: 20%; top: 18%; opacity: 0.75; animation-duration: 40s; animation-delay: -22s; }
+.field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-x), var(--grain-w);
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+.field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--grain-w);
+  background-size: 200px;
+  opacity: 0.55;
+}
+@keyframes drift {
+  from { transform: translate3d(-5%, -4%, 0) scale(1); }
+  to { transform: translate3d(7%, 6%, 0) scale(1.14); }
+}
+/* Anything sitting on a field or a night ground stacks above it. */
+.over {
+  position: relative;
+  z-index: 1;
+}
+
+/* Night: the one dark room, lit by Dawn from its horizon. */
+.night-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--night-inset);
+  z-index: 0;
+}
+.night-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 52% at 50% var(--horizon, 80%), rgb(255 150 112 / 0.26), rgb(255 150 112 / 0.06) 55%, rgb(255 150 112 / 0) 76%);
+}
+.night-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain-w);
+  background-size: 200px;
+  opacity: 0.1;
+  mix-blend-mode: screen;
+}
+.night-art svg {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: var(--horizon, 80%);
+}
+.night-art .horizon {
+  position: absolute;
+  inset-inline: 0;
+  top: var(--horizon, 80%);
+  height: 1px;
+  background: linear-gradient(90deg, rgb(255 150 112 / 0), rgb(255 170 140 / 0.55) 24%, #ffe3d4 50%, rgb(255 170 140 / 0.55) 76%, rgb(255 150 112 / 0));
+  box-shadow: 0 0 18px 1px rgb(255 150 112 / 0.3);
+}
+
+/* ---------- Small parts ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: var(--ring);
+  font-size: 13.5px;
+  font-weight: 450;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.chip.soon {
+  background: transparent;
+  box-shadow: none;
+  border: 1px dashed var(--line-2);
+  color: var(--mute);
+}
+.chip.core {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
+}
+.dot-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+.tag {
+  font-size: 13px;
+  color: var(--mute);
+}
+
+/* The Somnia logo, injected by upgrade.js */
+.logo {
+  display: inline-block;
+  height: 22px;
+  width: auto;
+  fill: currentColor;
+}
+
+/* ---------- The preview bar: floats over every page, never part of the design ---------- */
+
+.pv {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 14px;
+  background: rgb(12 10 8 / 0.9);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #f5f3ef;
+  font: 450 13px/1 var(--sans);
+  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.14), 0 16px 40px -16px rgb(12 10 8 / 0.5);
+  white-space: nowrap;
+}
+.pv a,
+.pv button {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 9px;
+  color: rgb(245 243 239 / 0.66);
+  transition: background-color 0.25s, color 0.25s;
+}
+.pv a:hover,
+.pv button:hover {
+  color: #fff;
+}
+.pv [aria-current="page"],
+.pv [aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+}
+.pv .pv-label {
+  padding: 0 10px 0 9px;
+  color: rgb(245 243 239 / 0.5);
+}
+.pv .pv-sep {
+  width: 1px;
+  height: 18px;
+  margin: 0 6px;
+  background: rgb(255 255 255 / 0.16);
+}
+.pv .sw {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  margin-right: 7px;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.3);
+}
+@media (max-width: 760px) {
+  .pv .pv-label {
+    display: none;
+  }
+  .pv {
+    font-size: 12px;
+    max-width: calc(100vw - 16px);
+    overflow-x: auto;
+  }
+  .pv a,
+  .pv button {
+    padding: 0 8px;
+  }
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 960px) {
+  .sec {
+    padding: 72px 24px;
+  }
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    margin-bottom: 40px;
+  }
+  .cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cells > * {
+    padding: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .cells > *:nth-child(odd) {
+    border-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .cells {
+    grid-template-columns: 1fr;
+  }
+  .cells > * {
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en" data-page="homepage" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somnia · Homepage, brand upgrade preview</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..500&family=Source+Code+Pro:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/upgrade.css">
+<style>
+/* ---------- Announcement and header ---------- */
+.announce {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  min-height: 44px; padding: 6px 24px;
+  background-color: var(--panel); background-image: var(--grain-d), var(--grain-l);
+  font-size: 14px; color: var(--ink); text-align: center;
+}
+.announce a.more {
+  display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 8px;
+  background: var(--card); box-shadow: var(--ring); font-size: 13px; font-weight: 450; white-space: nowrap;
+}
+.nav { position: sticky; top: 0; z-index: 50; background: var(--canvas); border-bottom: 1px solid var(--line); }
+.nav-in { max-width: 1280px; margin: 0 auto; padding: 0 48px; height: 68px; display: flex; align-items: center; gap: 44px; }
+.nav-links { display: flex; gap: 30px; font-size: 15px; color: var(--body); }
+.nav-links a { display: inline-flex; align-items: center; gap: 6px; transition: color 0.3s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.dd::after { content: ""; width: 5px; height: 5px; border-right: 1.25px solid currentColor; border-bottom: 1.25px solid currentColor; transform: translateY(-2px) rotate(45deg); opacity: 0.7; }
+.nav .btn { margin-left: auto; height: 40px; padding: 0 16px; font-size: 14.5px; }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: 88px 96px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 64px; align-items: center; }
+.hero .display .line { display: block; }
+.hero .display .roll { display: grid; color: var(--dawn-lo); }
+.roll span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(0.32em); }
+.roll span.in { opacity: 1; transform: none; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
+.roll span.out { opacity: 0; transform: translateY(-0.28em); transition: opacity 0.3s ease-in, transform 0.3s ease-in; }
+.hero .lede { max-width: 470px; margin-top: 28px; }
+.hero .actions { margin-top: 36px; }
+.rise { animation: rise 0.9s var(--ease) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+
+/* The stage: a Dawn field, a vellum card for the drawing, a white card for the receipt. Three layers. */
+.stage { position: relative; border-radius: 28px; padding: 22px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.stage-card { border-radius: 16px; padding: 8px 0 4px; background: rgb(255 253 251 / 0.84); -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); box-shadow: 0 0 0 0.5px rgb(120 44 12 / 0.2), 0 18px 40px -26px rgb(120 44 12 / 0.5); }
+.stage-card svg { width: 100%; height: auto; }
+.rails text { font: 400 13.5px var(--sans); fill: var(--mute); letter-spacing: -0.005em; transition: fill 0.4s; cursor: pointer; }
+.rails g.on text { fill: var(--ink); font-weight: 500; }
+.rails .node { fill: #cdc8c1; transition: fill 0.3s; }
+.rails g.on .node { fill: var(--ink); }
+.rails .rail { fill: none; stroke: var(--rail); stroke-width: 1; }
+.rails .ink { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.receipt { border-radius: 16px; padding: 4px 20px 0; box-shadow: 0 0 0 0.5px rgb(120 44 12 / 0.2), 0 18px 40px -26px rgb(120 44 12 / 0.5); }
+.receipt-top { display: flex; align-items: center; gap: 10px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 14px; font-weight: 500; letter-spacing: -0.005em; }
+.receipt-top .tag { margin-left: auto; font-weight: 400; }
+.steps { display: grid; grid-template-columns: auto 1fr auto 1fr auto; align-items: center; gap: 12px; padding: 14px 0 16px; font-size: 13.5px; }
+.steps li { display: flex; align-items: center; gap: 8px; color: var(--mute); transition: color 0.3s; white-space: nowrap; }
+.steps li::before { content: ""; width: 5px; height: 5px; background: #cdc8c1; transition: background-color 0.3s; }
+.steps li.on { color: var(--ink); }
+.steps li.on::before { background: var(--ink); }
+.steps li .mono { font-size: 12.5px; color: var(--body); opacity: 0; transition: opacity 0.3s; }
+.steps li.on .mono { opacity: 1; }
+.steps hr { width: 100%; height: 1px; border: 0; margin: 0; background: var(--line-2); }
+
+/* ---------- Backed by ---------- */
+.backers { display: grid; grid-template-columns: 176px repeat(8, minmax(0, 1fr)); align-items: stretch; }
+.backers > * { display: flex; align-items: center; justify-content: center; height: 104px; border-left: 1px solid var(--line); }
+.backers > p { justify-content: flex-start; padding-left: 48px; border-left: 0; font-size: 15px; color: var(--mute); }
+.plogo { display: block; max-width: 78%; height: var(--h, 20px); aspect-ratio: var(--r); background: var(--ink); opacity: 0.5; -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; transition: opacity 0.4s; }
+.backers a:hover .plogo, .backers a:hover .ptext { opacity: 0.9; }
+.ptext { font: 500 10.5px/1.25 var(--sans); letter-spacing: 0.16em; text-align: center; color: var(--ink); opacity: 0.5; transition: opacity 0.4s; }
+
+/* ---------- Statement and figures ---------- */
+.statement { padding-bottom: 88px; }
+.statement .h2 { max-width: 880px; }
+.figure { font-size: 48px; line-height: 1; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.figures p { margin-top: 14px; font-size: 15px; color: var(--body); }
+
+/* ---------- Platform ---------- */
+.platform { display: grid; grid-template-columns: 392px minmax(0, 1fr); gap: 24px; padding: 24px; }
+.layers { padding: 4px 16px 4px 20px; display: flex; flex-direction: column; }
+.layer { position: relative; border-bottom: 1px solid var(--line); }
+.layer:last-child { border-bottom: 0; }
+.layer > button { display: block; width: 100%; padding: 18px 0 16px; font-size: 28px; line-height: 1.15; letter-spacing: -0.028em; color: var(--mute); transition: color 0.4s var(--ease); }
+.layer > button:hover { color: var(--body); }
+.layer.on > button { color: var(--ink); }
+.layer-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease); }
+.layer.on .layer-more { grid-template-rows: 1fr; }
+.layer-more > div { overflow: hidden; }
+.layer-more p { max-width: 320px; font-size: 15px; line-height: 1.5; color: var(--body); }
+.layer-more .link { margin: 12px 0 22px; }
+.layer-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--dawn-lo); transform: scaleX(0); transform-origin: left; }
+.layers.auto .layer.on .layer-bar { animation: fill-bar 5s linear both; }
+@keyframes fill-bar { to { transform: scaleX(1); } }
+
+.stack { padding: 20px 28px 20px 0; display: flex; flex-direction: column; justify-content: center; }
+.stack-in { position: relative; }
+.stack-row { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; height: 76px; }
+.stack-label { padding-left: 28px; font-size: 13.5px; color: var(--mute); transition: color 0.4s; }
+.stack-row.on .stack-label { color: var(--ink); font-weight: 500; }
+.stack-chips { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-left: 28px; }
+.stack-chips::before, .stack-chips::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rail); }
+.stack-chips::after { height: 1.25px; margin-top: -0.125px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease-in; }
+.stack-row.on .stack-chips::after { transform: scaleX(1); transition: transform 0.8s var(--ease) 0.25s; }
+.stack-chips .chip { position: relative; z-index: 1; height: 38px; transition: box-shadow 0.4s var(--ease), color 0.4s; }
+.stack-chips .chip.soon { background: var(--card); }
+.stack-chips .chip.soon small { font-size: 12px; color: var(--faint); }
+.stack-row.on .chip:not(.soon):not(.core) { box-shadow: 0 0 0 1.25px var(--ink); }
+.spine { position: absolute; left: 148px; top: 38px; bottom: 38px; width: 1px; background: var(--rail); }
+.spine b { position: absolute; left: -6.5px; top: -6.5px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px var(--dawn-lo); transform: translateY(calc(var(--i, 0) * 76px)); transition: transform 0.7s var(--ease); z-index: 2; }
+.spine b::after { content: ""; position: absolute; inset: 3.75px; border-radius: 50%; background: var(--dawn-lo); }
+.spine u { position: absolute; left: 0; top: 0; width: 1.25px; margin-left: -0.125px; height: calc(var(--i, 0) * 76px); background: var(--ink); transition: height 0.7s var(--ease); }
+.platform-note { margin-top: 28px; font-size: 15px; color: var(--mute); }
+.platform-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+
+/* ---------- Developers ---------- */
+.dev { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); gap: 20px; padding: 40px; align-items: start; }
+.code-card { overflow: hidden; }
+.tabs { display: flex; align-items: center; gap: 4px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.tabs span { padding: 6px 10px; border-radius: 7px; color: var(--mute); }
+.tabs span.on { background: var(--panel); color: var(--ink); }
+.tabs .tag { margin-left: auto; padding-right: 6px; }
+pre.code { margin: 0; padding: 18px 0 20px; font: 400 13px/1.75 var(--mono); color: var(--ink); counter-reset: l; overflow-x: auto; }
+pre.code span.l { display: block; padding-right: 20px; counter-increment: l; white-space: pre; }
+pre.code span.l::before { content: counter(l); display: inline-block; width: 44px; padding-right: 18px; text-align: right; color: var(--faint); }
+pre.code .k { color: var(--ember); }
+pre.code .s { color: #13804a; }
+pre.code .c { color: var(--mute); }
+.run { padding: 6px 22px 10px; margin-top: 44px; }
+.run-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.run-top .final { display: inline-flex; align-items: center; gap: 8px; color: var(--mute); transition: color 0.3s; }
+.run-top .final::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #cdc8c1; transition: background-color 0.3s; }
+.run.done .final { color: var(--ink); }
+.run.done .final::before { background: var(--green); }
+.run li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; opacity: 0.28; transition: opacity 0.4s var(--ease); }
+.run li:last-child { border-bottom: 0; }
+.run li.on { opacity: 1; }
+.run li .mono { font-size: 12.5px; color: var(--body); opacity: 0; transition: opacity 0.3s 0.1s; }
+.run li.on .mono { opacity: 1; }
+.run li:last-child { font-weight: 500; }
+.steps3 .h3 + p { margin-top: 6px; font-size: 15px; color: var(--body); max-width: 300px; }
+
+/* ---------- Venues ---------- */
+.venue-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.vcard { border-radius: 20px; padding: 12px 12px 28px; }
+.vcard .card { padding: 14px 0; border-radius: 12px; }
+.vcard svg { width: 100%; height: auto; }
+.vcard svg text { font: 400 12.5px var(--sans); fill: var(--body); letter-spacing: -0.003em; }
+.vcard svg text.pill { fill: #fff; font-weight: 500; }
+.vcard svg text.v { font: 400 11.5px var(--mono); fill: var(--mute); }
+.vcard svg .rail { fill: none; stroke: var(--rail); stroke-width: 1; }
+.vcard svg .inkl { fill: none; stroke: var(--ink); stroke-width: 1.25; }
+.vcard svg .node { fill: #cdc8c1; }
+.vcard .h3 { margin: 24px 16px 6px; }
+.vcard p { margin: 0 16px; font-size: 15px; line-height: 1.5; color: var(--body); }
+
+/* ---------- Built on Somnia, on night ---------- */
+.night { z-index: 0; color: var(--n-fg); padding-block: 120px; }
+.night::before { background: transparent; }
+.night::after { content: ""; position: absolute; inset: 0 auto 0 50%; width: 100vw; margin-left: -50vw; z-index: -1; background: radial-gradient(70% 55% at 50% 100%, rgb(255 150 112 / 0.1), rgb(255 150 112 / 0) 70%), var(--night); }
+.night .h2 { margin-bottom: 56px; }
+.stories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.stories li { display: flex; min-width: 0; }
+.story { flex: 1; min-width: 0; display: flex; flex-direction: column; border-radius: 20px; padding: 12px 12px 28px; background: var(--night-card); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); transition: background-color 0.5s, box-shadow 0.5s; }
+.story:hover { background: #121116; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+.story-art { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; container-type: inline-size; }
+.story-art .name { position: absolute; inset: 0 0 20%; display: grid; place-items: center; z-index: 1; font-size: 7.4cqw; letter-spacing: -0.035em; color: var(--n-fg); }
+.story-art .name.mono { font-size: 4.6cqw; letter-spacing: -0.01em; }
+.story-art .name.mono b { font-weight: 300; margin-right: 0.6ch; }
+.story-body { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 28px 16px 0; }
+.story-body .figure { font-size: 44px; }
+.story-body p { margin-top: 10px; font-size: 15px; color: var(--n-fg-2); }
+.story-body .link { color: var(--n-fg); white-space: nowrap; }
+
+/* ---------- Closing, on a Dawn field ---------- */
+.closing { position: relative; border-radius: 28px; padding: 64px; display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 64px; align-items: center; }
+.closing .h2 { color: var(--ink); max-width: 520px; }
+.closing .card { padding: 28px; border-radius: 20px; box-shadow: 0 0 0 0.5px rgb(120 44 12 / 0.2), 0 24px 48px -30px rgb(120 44 12 / 0.55); }
+.closing .card p { font-size: 15px; color: var(--body); }
+.form { display: flex; gap: 8px; margin: 20px 0 14px; }
+.form input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); font: 400 15px var(--sans); color: var(--ink); }
+.form input::placeholder { color: var(--mute); }
+.closing .card .fine { font-size: 13px; color: var(--mute); }
+
+/* ---------- Footer ---------- */
+.footer { padding-block: 72px 120px; display: grid; grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr)); gap: 32px; }
+.footer .logo { height: 24px; }
+.footer .about { margin-top: 18px; max-width: 250px; font-size: 15px; color: var(--body); }
+.footer h3 { font-size: 14px; font-weight: 400; color: var(--mute); margin-bottom: 14px; }
+.footer li { font-size: 15px; line-height: 2.1; }
+.footer li a { color: var(--ink); transition: color 0.3s; }
+.footer li a:hover { color: var(--ember); }
+.footer li small { margin-left: 8px; font-size: 13px; color: var(--faint); }
+.legal { padding: 24px 48px 28px; display: flex; gap: 28px; font-size: 14px; color: var(--mute); }
+.legal span { margin-right: auto; }
+
+/* Scroll reveal: one calm rise, once. */
+.js [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); transition-delay: var(--d, 0ms); }
+.js [data-reveal].in { opacity: 1; transform: none; }
+
+@media (max-width: 1080px) {
+  .hero-grid, .platform, .dev, .closing { grid-template-columns: minmax(0, 1fr); }
+  .stage { max-width: 520px; }
+  .venue-grid, .stories { grid-template-columns: minmax(0, 1fr); }
+  .stack { overflow-x: auto; padding-left: 0; }
+  .stack-in { min-width: 560px; }
+  .steps { font-size: 12.5px; gap: 8px; }
+  .steps li .mono { display: none; }
+  .story-body { flex-wrap: wrap; }
+  .stage { padding: 14px; }
+  .legal { padding: 24px; flex-wrap: wrap; }
+  .closing .card { padding: 20px; }
+  .backers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .backers > p { grid-column: 1 / -1; height: 56px; padding-left: 24px; }
+  .backers > * { border-top: 1px solid var(--line); }
+  .nav-links { display: none; }
+  .nav-in { padding: 0 24px; }
+  .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .closing { padding: 32px; }
+  .run { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="announce">
+  <span>Somnia Oracle settles event contracts onchain, in minutes, with receipts.</span>
+  <a class="more" href="#">Read more</a>
+</div>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="#" data-logo aria-label="Somnia"></a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="dd" href="#">Network</a>
+      <a class="dd" href="#">Solutions</a>
+      <a class="dd" href="#">Developers</a>
+      <a class="dd" href="#">Resources</a>
+      <a href="#">Pricing</a>
+      <a href="#">Insights</a>
+    </nav>
+    <a class="btn btn-primary" href="#">Open Explorer</a>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- Hero -->
+  <section class="sec hero">
+    <div class="hero-grid">
+      <div>
+        <h1 class="display">
+          <span class="line rise" style="animation-delay:.08s">The market</span>
+          <span class="line rise" style="animation-delay:.16s">infrastructure for</span>
+          <span class="line rise roll" style="animation-delay:.24s" aria-hidden="true" id="roll">
+            <span>prediction markets</span><span>spot exchanges</span><span>perpetual DEXs</span><span>lending apps</span><span>market makers</span><span>AI agents</span>
+          </span>
+          <span class="sr">prediction markets, spot exchanges, perpetual DEXs, lending apps, market makers and AI agents</span>
+        </h1>
+        <p class="lede rise" style="animation-delay:.34s">Order books, matching, price data, AI and settlement on one chain. All public, and final in under a second.</p>
+        <div class="actions rise" style="animation-delay:.42s">
+          <a class="btn btn-primary" href="#">Explore the platform</a>
+          <a class="link" href="#">Read the docs</a>
+        </div>
+      </div>
+
+      <div class="stage rise" style="animation-delay:.3s" id="stage">
+        <div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="stage-card over">
+          <svg class="rails" viewBox="0 0 488 356" aria-hidden="true" id="rails"></svg>
+        </div>
+        <div class="receipt card over">
+          <div class="receipt-top"><span class="dot-live"></span><span id="r-action">Quote placed by a market maker</span><span class="tag">Illustrative</span></div>
+          <ol class="steps" id="r-steps">
+            <li>Signed</li>
+            <hr>
+            <li>In block <span class="mono" id="r-block">486,858,953</span></li>
+            <hr>
+            <li>Final <span class="mono" id="r-ms">412 ms</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Backed by -->
+  <section class="sec flush">
+    <div class="backers">
+      <p>Backed by</p>
+      <a href="#" title="a16z crypto"><i class="plogo" style="--src:url(../assets/partners/a16z.svg);--r:5.25;--h:19px"></i></a>
+      <a href="#" title="SoftBank"><i class="plogo" style="--src:url(../assets/partners/softbank.svg);--r:4.26;--h:20px"></i></a>
+      <a href="#" title="Digital Currency Group"><i class="plogo" style="--src:url(../assets/partners/dcg.svg);--r:2.5;--h:17px"></i></a>
+      <a href="#" title="CMT Digital"><i class="plogo" style="--src:url(../assets/partners/cmt-digital.svg);--r:5.78;--h:20px"></i></a>
+      <a href="#" title="Horizons Ventures"><span class="ptext">HORIZONS<br>VENTURES</span></a>
+      <a href="#" title="Improbable"><i class="plogo" style="--src:url(../assets/partners/improbable.svg);--r:5.1;--h:20px"></i></a>
+      <a href="#" title="MSquared"><i class="plogo" style="--src:url(../assets/partners/msquared.svg);--r:4.88;--h:21px"></i></a>
+      <a href="#" title="Mirana"><i class="plogo" style="--src:url(../assets/partners/mirana.svg);--r:8.25;--h:13px"></i></a>
+    </div>
+  </section>
+
+  <!-- Statement -->
+  <section class="sec statement">
+    <h2 class="h2" data-reveal>The infrastructure for interconnected markets. <i>Matching, pricing, AI and settlement, together on a single chain.</i></h2>
+  </section>
+  <section class="sec flush">
+    <div class="cells figures" style="--n:4" data-reveal>
+      <div><div class="figure">&lt;$0.0001</div><p>Cost of a transfer on Tokyo</p></div>
+      <div><div class="figure">&lt; 3 ms</div><p>Trade execution on Tokyo</p></div>
+      <div><div class="figure">1.05M</div><p>Max transactions per second</p></div>
+      <div><div class="figure">$158.4M</div><p>Spot volume settled onchain</p></div>
+    </div>
+  </section>
+
+  <!-- Platform -->
+  <section class="sec" id="platform">
+    <div class="head" data-reveal>
+      <h2 class="h2">Every layer of the market. <i>One interconnected ecosystem.</i></h2>
+      <div class="head-side"><p class="lede">Execution, data, automation, settlement and credit, on one EVM-compatible chain.</p></div>
+    </div>
+    <div class="platform panel" data-reveal>
+      <ol class="layers auto" id="layers">
+        <li class="layer on"><button type="button">Markets</button><div class="layer-more"><div><p>Books, matching and settlement as contract code. Spot and event contracts are on mainnet, perpetuals on testnet.</p><a class="link" href="#">Somnia Markets</a></div></div><i class="layer-bar"></i></li>
+        <li class="layer"><button type="button">Data</button><div class="layer-more"><div><p>Somnia Oracle and Price Feeds put prices and real-world outcomes onchain, with a receipt for every answer.</p><a class="link" href="#">Somnia Oracle</a></div></div><i class="layer-bar"></i></li>
+        <li class="layer"><button type="button">Agents</button><div class="layer-more"><div><p>Agents call APIs and run LLM inference inside contracts, validated by consensus.</p><a class="link" href="#">Somnia Agents</a></div></div><i class="layer-bar"></i></li>
+        <li class="layer"><button type="button">Settlement</button><div class="layer-more"><div><p>USDso, issued by Frax, is the quote asset. Somnia Lend adds credit on the same chain as the books.</p><a class="link" href="#">USDso</a></div></div><i class="layer-bar"></i></li>
+        <li class="layer"><button type="button">Chain</button><div class="layer-more"><div><p>100 ms blocks, finality in under a second, and an EVM that runs your Solidity unchanged.</p><a class="link" href="#">Network</a></div></div><i class="layer-bar"></i></li>
+      </ol>
+      <div class="stack card" aria-hidden="true">
+        <div class="stack-in" id="stack">
+          <div class="spine"><u></u><b></b></div>
+          <div class="stack-row on"><span class="stack-label">Markets</span><div class="stack-chips"><span class="chip">Spot markets</span><span class="chip">Event contracts</span><span class="chip soon">Perpetuals <small>Soon</small></span></div></div>
+          <div class="stack-row"><span class="stack-label">Data and truth</span><div class="stack-chips"><span class="chip">Somnia Oracle</span><span class="chip">Price Feeds</span></div></div>
+          <div class="stack-row"><span class="stack-label">Agents</span><div class="stack-chips"><span class="chip">Somnia Agents</span><span class="chip">LLM Inference</span><span class="chip">Reactivity</span></div></div>
+          <div class="stack-row"><span class="stack-label">Settlement</span><div class="stack-chips"><span class="chip">USDso</span><span class="chip">Somnia Lend</span><span class="chip soon">Privacy <small>Soon</small></span></div></div>
+          <div class="stack-row"><span class="stack-label">Chain</span><div class="stack-chips"><span class="chip core"><i class="dot-live"></i>Somnia Chain</span><span class="chip soon">Bridge <small>Soon</small></span><span class="chip soon">Dedicated RPC <small>Soon</small></span></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="platform-note" data-reveal>Privacy, Bridge and Dedicated RPC are in development. <a href="#">Get notified as each becomes available</a>.</p>
+  </section>
+
+  <!-- Developers -->
+  <section class="sec" id="developers">
+    <div class="head" data-reveal>
+      <h2 class="h2">Build applications <i>with your existing Solidity tooling.</i></h2>
+      <div class="head-side">
+        <p class="lede">Deploy Solidity contracts with Foundry, Hardhat or viem, and get sub-second finality.</p>
+        <a class="link" href="#">Read the quickstart</a>
+      </div>
+    </div>
+    <div class="dev panel drafting" data-reveal>
+      <div class="code-card card">
+        <div class="tabs"><span class="on mono">createMarket.ts</span><span class="mono">Venue.sol</span><span class="tag">Illustrative</span></div>
+<pre class="code"><code><span class="l"><span class="k">import</span> { createWalletClient, http } <span class="k">from</span> <span class="s">'viem'</span></span><span class="l"><span class="k">import</span> { somnia } <span class="k">from</span> <span class="s">'./chains'</span> <span class="c">// chain ID 5031</span></span><span class="l"> </span><span class="l"><span class="k">const</span> client = createWalletClient({</span><span class="l">  chain: somnia, transport: http(),</span><span class="l">})</span><span class="l"> </span><span class="l"><span class="c">// Open a market on your venue</span></span><span class="l"><span class="k">const</span> hash = <span class="k">await</span> client.writeContract({</span><span class="l">  address: VENUE, abi: venueAbi,</span><span class="l">  functionName: <span class="s">'createMarket'</span>,</span><span class="l">  args: [question, closesAt],</span><span class="l">})</span></code></pre>
+      </div>
+      <div class="run card" id="run">
+        <div class="run-top"><span class="mono">tx 0x8f2c…41d9</span><span class="final">Final <span class="mono">412 ms</span></span></div>
+        <ol>
+          <li>Transaction sent <span class="mono">09:42:13.100</span></li>
+          <li>In block <span class="mono">445,114,013</span></li>
+          <li>Final <span class="mono">09:42:13.512</span></li>
+          <li>Market open on your venue <span class="mono">09:42:13.512</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="sec flush">
+    <div class="cells steps3" data-reveal>
+      <div><h3 class="h3">Connect</h3><p>Configure Foundry, Hardhat or viem for Somnia in your existing environment.</p></div>
+      <div><h3 class="h3">Deploy</h3><p>Deploy your Solidity contracts without adopting a new stack.</p></div>
+      <div><h3 class="h3">Verify</h3><p>Each transaction is final in under a second and can be checked onchain.</p></div>
+    </div>
+  </section>
+
+  <!-- Venues -->
+  <section class="sec" id="venues">
+    <div class="head" data-reveal>
+      <h2 class="h2">Launch a venue <i>on shared infrastructure.</i></h2>
+      <div class="head-side">
+        <p class="lede">Every venue connects to the same matching contracts, oracle and indexer, so your team can focus on its markets and users.</p>
+        <a class="btn btn-primary" href="#">How venues work</a>
+      </div>
+    </div>
+    <ul class="venue-grid">
+      <li class="vcard panel" data-reveal>
+        <div class="card">
+          <svg viewBox="0 0 360 210" aria-hidden="true">
+            <text x="24" y="59">Venue A</text><text x="24" y="109">Venue B</text><text x="24" y="159">Venue C</text>
+            <path class="rail" id="vb1" d="M98 55C140 55 132 105 172 105"/><path class="rail" id="vb2" d="M98 105H172"/><path class="rail" id="vb3" d="M98 155C140 155 132 105 172 105"/>
+            <rect class="node" x="93" y="52.5" width="5" height="5"/><rect class="node" x="93" y="102.5" width="5" height="5"/><rect class="node" x="93" y="152.5" width="5" height="5"/>
+            <path class="rail" d="M276 105H322"/><rect class="node" x="322" y="102.5" width="5" height="5"/>
+            <text x="324" y="88" text-anchor="middle">Depth</text>
+            <rect x="172" y="89" width="104" height="32" rx="16" fill="#0c0a08"/><text class="pill" x="224" y="109.5" text-anchor="middle">Shared book</text>
+            <g class="dots">
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="4.8s" begin="0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.2;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vb1"/></animateMotion><animate attributeName="opacity" dur="4.8s" begin="0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.19;.21;1"/></g>
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="4.8s" begin="1.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.2;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vb2"/></animateMotion><animate attributeName="opacity" dur="4.8s" begin="1.6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.19;.21;1"/></g>
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="4.8s" begin="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.2;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vb3"/></animateMotion><animate attributeName="opacity" dur="4.8s" begin="3.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.19;.21;1"/></g>
+            </g>
+          </svg>
+        </div>
+        <h3 class="h3">Shared order books</h3>
+        <p>A venue can list existing markets and trade on their books.</p>
+      </li>
+      <li class="vcard panel" data-reveal style="--d:100ms">
+        <div class="card">
+          <svg viewBox="0 0 360 210" aria-hidden="true">
+            <path class="rail" id="vy1" d="M56 58V70Q56 78 64 78H152"/><path class="rail" id="vy2" d="M56 58V104Q56 112 64 112H152"/><path class="rail" id="vy3" d="M56 58V138Q56 146 64 146H152"/><path class="rail" id="vy4" d="M56 58V172Q56 180 64 180H152"/>
+            <rect class="node" x="152" y="75.5" width="5" height="5"/><rect class="node" x="152" y="109.5" width="5" height="5"/><rect class="node" x="152" y="143.5" width="5" height="5"/><rect class="node" x="152" y="177.5" width="5" height="5"/>
+            <text x="170" y="82.5">Build your brand</text><text x="170" y="116.5">Choose your markets</text><text x="170" y="150.5">Add your users</text><text x="170" y="184.5">Set your fees</text>
+            <text class="v" x="336" y="150.5" text-anchor="end">Open</text><text class="v" x="336" y="184.5" text-anchor="end">2 bps</text>
+            <rect x="24" y="26" width="100" height="32" rx="16" fill="#0c0a08"/><text class="pill" x="74" y="46.5" text-anchor="middle">Your venue</text>
+            <g class="dots">
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="6.4s" begin="0s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.18;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vy1"/></animateMotion><animate attributeName="opacity" dur="6.4s" begin="0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.22;.25;1"/></g>
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="6.4s" begin="1.6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.18;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vy2"/></animateMotion><animate attributeName="opacity" dur="6.4s" begin="1.6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.22;.25;1"/></g>
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="6.4s" begin="3.2s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.18;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vy3"/></animateMotion><animate attributeName="opacity" dur="6.4s" begin="3.2s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.22;.25;1"/></g>
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="6.4s" begin="4.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.18;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1"><mpath href="#vy4"/></animateMotion><animate attributeName="opacity" dur="6.4s" begin="4.8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.22;.25;1"/></g>
+            </g>
+          </svg>
+        </div>
+        <h3 class="h3">Operator control</h3>
+        <p>Each venue sets its own brand, markets, users and fees.</p>
+      </li>
+      <li class="vcard panel" data-reveal style="--d:200ms">
+        <div class="card">
+          <svg viewBox="0 0 360 210" aria-hidden="true">
+            <path d="M24 38H336M24 172H336" stroke="#cdc8c1" stroke-dasharray="1 5" stroke-linecap="round" fill="none"/>
+            <path class="rail" id="vf1" d="M92 105H330"/>
+            <rect class="node" x="207.5" y="102.5" width="5" height="5"/><rect class="node" x="327" y="102.5" width="5" height="5"/>
+            <text class="v" x="210" y="84" text-anchor="middle" id="v-block">Block 486,859,022</text><text class="v" x="210" y="132" text-anchor="middle">&lt;10 ms</text>
+            <text x="336" y="84" text-anchor="end">Explorer</text><text x="336" y="132" text-anchor="end">Public</text>
+            <rect x="24" y="89" width="68" height="32" rx="16" fill="#0c0a08"/><text class="pill" x="58" y="109.5" text-anchor="middle">Fill</text>
+            <g class="dots">
+              <g opacity="0"><circle r="6.5" fill="#fff" stroke="#e8673f"/><circle r="3.25" fill="#e8673f"/><animateMotion dur="4s" begin="0s" repeatCount="indefinite" keyPoints="0;.5;.5;1;1" keyTimes="0;.2;.34;.56;1" calcMode="spline" keySplines=".5 0 .2 1;0 0 1 1;.5 0 .2 1;0 0 1 1"><mpath href="#vf1"/></animateMotion><animate attributeName="opacity" dur="4s" begin="0s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.03;.6;.66;1"/></g>
+            </g>
+          </svg>
+        </div>
+        <h3 class="h3">Verifiable execution</h3>
+        <p>Each fill is a transaction that anyone can inspect on the explorer.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Built on Somnia today -->
+  <section class="sec night on-night" id="stories">
+    <h2 class="h2" data-reveal>Built on Somnia today.</h2>
+    <ul class="stories">
+      <li data-reveal>
+        <a class="story" href="#">
+          <div class="story-art">
+            <div class="night-art" aria-hidden="true"><svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#f5f3ef" stroke-width="1.5"><circle cx="800" cy="720" r="320" stroke-opacity=".1" vector-effect="non-scaling-stroke"/><circle cx="800" cy="720" r="544" stroke-opacity=".08" vector-effect="non-scaling-stroke"/><circle cx="800" cy="720" r="768" stroke-opacity=".06" vector-effect="non-scaling-stroke"/><circle cx="800" cy="720" r="992" stroke-opacity=".045" vector-effect="non-scaling-stroke"/></svg><div class="horizon"></div></div>
+            <div class="name">SomniaX</div>
+          </div>
+          <div class="story-body">
+            <div><div class="figure">$164M+</div><p>Spot volume on mainnet, on a fully onchain order book.</p></div>
+            <span class="link">Read the story</span>
+          </div>
+        </a>
+      </li>
+      <li data-reveal style="--d:100ms">
+        <a class="story" href="#">
+          <div class="story-art">
+            <div class="night-art" aria-hidden="true"><svg viewBox="0 0 1600 720" preserveAspectRatio="xMidYMax slice" fill="none" stroke="#f5f3ef" stroke-width="1.5"><circle cx="800" cy="720" r="320" stroke-opacity=".1" vector-effect="non-scaling-stroke"/><circle cx="800" cy="720" r="544" stroke-opacity=".08" vector-effect="non-scaling-stroke"/><circle cx="800" cy="720" r="768" stroke-opacity=".06" vector-effect="non-scaling-stroke"/><circle cx="800" cy="720" r="992" stroke-opacity=".045" vector-effect="non-scaling-stroke"/></svg><div class="horizon"></div></div>
+            <div class="name mono"><span><b>{p}</b>prophecy social</span></div>
+          </div>
+          <div class="story-body">
+            <div><div class="figure">3.7M</div><p>Free-to-play predictions settled, each one by AI.</p></div>
+            <span class="link">Read the story</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Closing -->
+  <section class="sec">
+    <div class="closing on-field" data-reveal>
+      <div class="field" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h2 class="h2 over">Somnia: the market infrastructure for onchain finance.</h2>
+      <div class="card over">
+        <p>One newsletter for everything Somnia: product releases, research and market structure notes.</p>
+        <form class="form" onsubmit="return false"><input type="email" placeholder="Work email" aria-label="Work email"><button class="btn btn-primary" type="submit" style="background:var(--btn-bg);color:var(--btn-fg)">Subscribe</button></form>
+        <p class="fine">Monthly. Unsubscribe any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <section class="sec footer">
+      <div>
+        <span data-logo></span>
+        <p class="about">The market infrastructure for onchain finance.</p>
+      </div>
+      <div><h3>Platform</h3><ul><li><a href="#">Somnia Markets</a></li><li><a href="#">Somnia Oracle</a></li><li><a href="#">Somnia Agents</a></li><li><a href="#">USDso</a></li><li><a href="#">Somnia Lend</a></li><li><a href="#">Somnia Chain</a></li><li><a href="#">Somnia Bridge</a><small>Soon</small></li></ul></div>
+      <div><h3>Developers</h3><ul><li><a href="#">Create a venue</a></li><li><a href="#">Documentation</a></li><li><a href="#">Developer hub</a></li><li><a href="#">Testnet faucet</a></li><li><a href="#">Network status</a></li><li><a href="#">GitHub</a></li></ul></div>
+      <div><h3>Resources</h3><ul><li><a href="#">Pricing</a></li><li><a href="#">Venue playbook</a></li><li><a href="#">Insights</a></li><li><a href="#">Success stories</a></li><li><a href="#">Ecosystem</a></li><li><a href="#">Audits</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#">Contact</a></li><li><a href="#">Somnia Foundation</a></li><li><a href="#">X</a></li><li><a href="#">Discord</a></li></ul></div>
+    </section>
+    <section class="sec flush"><div class="legal"><span>© 2026 Somnia. All rights reserved.</span><a href="#">Terms</a><a href="#">Privacy</a></div></section>
+  </footer>
+</main>
+
+<script src="../assets/upgrade.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add("js");
+  var still = root.hasAttribute("data-still");
+  var NS = "http://www.w3.org/2000/svg";
+  var el = function (tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); if (parent) parent.appendChild(n); return n; };
+  var span = function (t, a, b) { return Math.min(1, Math.max(0, (t - a) / (b - a))); };
+  var easeInOut = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var easeOut = function (x) { return 1 - Math.pow(1 - x, 3); };
+  var fmt = function (n) { return n.toLocaleString("en-US"); };
+  var T0 = Date.now();
+  var blockNow = function () { return 486858953 + Math.floor((Date.now() - T0) / 100); };
+
+  /* ----- Scroll reveal ----- */
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll("[data-reveal]").forEach(function (n) { io.observe(n); });
+
+  /* ----- Hero: the rolling word and the rail are one system ----- */
+  var AUD = [
+    ["Prediction markets", "Position opened on a prediction market"],
+    ["Spot exchanges", "Order matched on a spot exchange"],
+    ["Perpetual DEXs", "Position opened on a perpetual DEX"],
+    ["Lending protocols", "Collateral posted to a lending app"],
+    ["Market makers", "Quote placed by a market maker"],
+    ["AI agents", "Trade executed by an AI agent"]
+  ];
+  var svg = document.getElementById("rails");
+  var CY = 178, railY = function (k) { return 38 + 56 * k; };
+  var rails = [], inks = [], groups = [];
+  AUD.forEach(function (a, k) {
+    var g = el("g", {}, svg);
+    var d = "M174 " + railY(k) + "C234 " + railY(k) + " 226 " + CY + " 286 " + CY;
+    rails.push(el("path", { class: "rail", d: d }, g));
+    inks.push(el("path", { class: "ink", d: d }, g));
+    el("rect", { class: "node", x: 168, y: railY(k) - 2.5, width: 5, height: 5 }, g);
+    var t = el("text", { x: 24, y: railY(k) + 4.5 }, g); t.textContent = a[0];
+    g.addEventListener("click", function () { pick(k); });
+    groups.push(g);
+  });
+  var out = el("path", { class: "rail", d: "M402 " + CY + "H452" }, svg);
+  var outInk = el("path", { class: "ink", d: "M402 " + CY + "H452" }, svg);
+  var finalNode = el("rect", { class: "node", x: 452, y: CY - 2.5, width: 5, height: 5 }, svg);
+  var tf = el("text", { x: 455, y: CY - 20, "text-anchor": "middle", style: "cursor:default" }, svg); tf.textContent = "Final";
+  var ts = el("text", { x: 455, y: CY + 28, "text-anchor": "middle", style: "cursor:default;font:400 11.5px var(--mono)" }, svg); ts.textContent = "<1 s";
+  var ring = el("rect", { x: 286, y: CY - 17, width: 116, height: 34, rx: 17, fill: "none", stroke: "#ff9670", "stroke-width": 1.5, opacity: 0 }, svg);
+  el("rect", { x: 286, y: CY - 17, width: 116, height: 34, rx: 17, fill: "#0c0a08" }, svg);
+  var tp = el("text", { x: 344, y: CY + 4.5, "text-anchor": "middle", style: "fill:#fff;font-weight:500;font-size:13px;cursor:default" }, svg); tp.textContent = "Somnia Chain";
+  var dot = el("g", { opacity: 0 }, svg);
+  el("circle", { r: 6.5, fill: "#fff", stroke: "#e8673f" }, dot);
+  el("circle", { r: 3.25, fill: "#e8673f" }, dot);
+
+  var lens = inks.map(function (p) { var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return L; });
+  var outLen = outInk.getTotalLength(); outInk.style.strokeDasharray = outLen; outInk.style.strokeDashoffset = outLen;
+
+  var words = document.querySelectorAll("#roll span");
+  var steps = document.querySelectorAll("#r-steps li");
+  var rAction = document.getElementById("r-action"), rBlock = document.getElementById("r-block"), rMs = document.getElementById("r-ms");
+  var PERIOD = 3000, T = { inkFrom: 100, arrive: 860, out: 920, final: 1220, fadeFrom: 2560, fadeTo: 2940 };
+  var base = 4, idx = -1, step = -1, start = performance.now(), cycles = 0;
+
+  function focus(k) {
+    if (k === idx) return;
+    words.forEach(function (w, i) { w.className = i === k ? "in" : i === idx ? "out" : ""; });
+    groups.forEach(function (g, i) { g.classList.toggle("on", i === k); });
+    rAction.textContent = AUD[k][1];
+    idx = k;
+  }
+  function setStep(s) {
+    if (s === step) return;
+    step = s;
+    steps.forEach(function (li, i) { li.classList.toggle("on", i < s); });
+    if (s === 2) rBlock.textContent = fmt(blockNow());
+    if (s === 3) rMs.textContent = 380 + ((cycles * 37 + idx * 11) % 70) + " ms";
+  }
+  function pick(k) { base = k; start = performance.now(); cycles = 0; step = -1; focus(k); }
+  function frame(now) {
+    var el2 = now - start, cycle = Math.floor(el2 / PERIOD), t = el2 % PERIOD;
+    cycles = cycle;
+    var k = (base + cycle) % AUD.length;
+    focus(k);
+    var fade = 1 - span(t, T.fadeFrom, T.fadeTo);
+    inks.forEach(function (p, i) {
+      p.style.strokeDashoffset = i === k ? lens[i] * (1 - easeInOut(span(t, T.inkFrom, T.arrive))) : lens[i];
+      p.style.opacity = i === k ? fade : 0;
+    });
+    outInk.style.strokeDashoffset = outLen * (1 - easeOut(span(t, T.out, T.final)));
+    outInk.style.opacity = fade;
+    var pt, vis;
+    if (t < T.arrive) { pt = rails[k].getPointAtLength(lens[k] * easeInOut(span(t, T.inkFrom, T.arrive))); vis = span(t, T.inkFrom, T.inkFrom + 120); }
+    else if (t < T.out) { pt = { x: 286, y: CY }; vis = 0; }
+    else { pt = out.getPointAtLength(outLen * easeOut(span(t, T.out, T.final))); vis = 1 - span(t, T.final + 200, T.final + 520); }
+    dot.setAttribute("transform", "translate(" + pt.x.toFixed(2) + " " + pt.y.toFixed(2) + ")");
+    dot.setAttribute("opacity", vis.toFixed(3));
+    var r = span(t, T.arrive, T.arrive + 700);
+    ring.setAttribute("opacity", r > 0 && r < 1 ? (0.7 * (1 - r)).toFixed(3) : 0);
+    ring.setAttribute("transform", "translate(344 " + CY + ") scale(" + (1 + r * 0.16).toFixed(3) + " " + (1 + r * 0.55).toFixed(3) + ") translate(-344 -" + CY + ")");
+    finalNode.style.fill = t >= T.final && t < T.fadeTo ? "#0c0a08" : "";
+    setStep(t < T.inkFrom ? 0 : t < T.arrive ? 1 : t < T.final ? 2 : 3);
+    requestAnimationFrame(frame);
+  }
+  if (still) {
+    // The finished frame: market makers, inked through to final.
+    focus(base); setStep(3);
+    inks[base].style.strokeDashoffset = 0; outInk.style.strokeDashoffset = 0; finalNode.style.fill = "#0c0a08";
+  } else {
+    focus(base);
+    requestAnimationFrame(frame);
+  }
+
+  /* ----- Platform: a layer every 5 s; a click takes over ----- */
+  var layerList = document.getElementById("layers");
+  var layers = layerList.querySelectorAll(".layer");
+  var rows = document.querySelectorAll("#stack .stack-row");
+  var stack = document.getElementById("stack");
+  var cur = 0, timer = null;
+  function show(i) {
+    cur = i;
+    layers.forEach(function (l, n) { l.classList.toggle("on", n === i); });
+    rows.forEach(function (r2, n) { r2.classList.toggle("on", n === i); });
+    stack.style.setProperty("--i", i);
+  }
+  layers.forEach(function (l, i) {
+    l.querySelector("button").addEventListener("click", function () { clearInterval(timer); layerList.classList.remove("auto"); show(i); });
+  });
+  if (!still) {
+    var seen = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting && !timer && layerList.classList.contains("auto")) {
+        show(0);
+        timer = setInterval(function () { show((cur + 1) % layers.length); }, 5000);
+        seen.disconnect();
+      }
+    }, { threshold: 0.35 });
+    seen.observe(layerList);
+  } else layerList.classList.remove("auto");
+
+  /* ----- Developers: the receipt fills row by row, 400 ms apart ----- */
+  var run = document.getElementById("run");
+  var runRows = run.querySelectorAll("li");
+  function fill() {
+    run.classList.remove("done");
+    runRows.forEach(function (r3) { r3.classList.remove("on"); });
+    runRows.forEach(function (r3, i) {
+      setTimeout(function () { r3.classList.add("on"); if (i === 2) run.classList.add("done"); }, 700 + i * 400);
+    });
+  }
+  if (still) { runRows.forEach(function (r3) { r3.classList.add("on"); }); run.classList.add("done"); }
+  else { fill(); setInterval(fill, 6400); }
+
+  /* ----- Venues: the block number keeps the chain's pace ----- */
+  var vb = document.getElementById("v-block");
+  if (!still) setInterval(function () { vb.textContent = "Block " + fmt(blockNow() + 69); }, 4000);
+})();
+</script>
+</body>
+</html>
